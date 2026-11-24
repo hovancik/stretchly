@@ -12,6 +12,9 @@ class NaturalBreaksManager extends EventEmitter {
     this.timer = null
     this.isOnNaturalBreak = false
     this.isSchedulerCleared = false
+    // Once powerMonitor reports a non-zero idle time we know it works on this
+    // platform. From then on a 0 means "user is active", not "unsupported".
+    this.powerMonitorWorks = false
     if (this.usingNaturalBreaks) {
       this.start()
     }
@@ -38,10 +41,21 @@ class NaturalBreaksManager extends EventEmitter {
 
   get idleTime () {
     if (this.usingNaturalBreaks) {
-      return (powerMonitor.getSystemIdleTime() || desktopIdle.getIdleTime()) * 1000
+      return this._idleSeconds(powerMonitor.getSystemIdleTime(), () => desktopIdle.getIdleTime()) * 1000
     } else {
       return 0
     }
+  }
+
+  _idleSeconds (powerMonitorSeconds, getFallbackSeconds) {
+    if (powerMonitorSeconds > 0) {
+      if (!this.powerMonitorWorks) {
+        this.powerMonitorWorks = true
+        log.info('Stretchly: powerMonitor idle time works, not using desktopIdle fallback')
+      }
+      return powerMonitorSeconds
+    }
+    return this.powerMonitorWorks ? 0 : getFallbackSeconds()
   }
 
   _checkIdleTime () {
