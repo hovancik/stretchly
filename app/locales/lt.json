@@ -12,7 +12,7 @@
     "quitStretchly": "Išjungti Stretchly",
     "preferences": "Nuostatos",
     "syncPreferences": "Sinchronizavimo nuostatos",
-    "contributorPreferences": "Nuostatos rėmėjams",
+    "advancedPreferences": "Išplėstinės nuostatos",
     "cancel": "Atšaukti",
     "continue": "Tęsti",
     "toMiniBreak": "trumpos pertraukėlės",
@@ -44,7 +44,6 @@
       "sounds": "Garsai:",
       "transparentMode": "Įgalinti skaidrumą",
       "appearance": "Išvaizda:",
-      "invertedMonochrome": "Apverstas vienspalvis",
       "monochrome": "Vienspalvis",
       "reverie": "Svajos"
     },
@@ -100,11 +99,7 @@
     },
     "title": "Strechly nuostatos",
     "heart": {
-      "syncPreferences": "Sinchronizavimo nuostatos",
-      "contributorPreferences": "Nuostatos rėmėjams",
-      "authenticateUsing": "Tapatybės patvirtinimas naudojant:",
-      "alreadyContributor": "Aš jau prisidėjau",
-      "becomeContributor": "Paremti",
+      "supportStretchly": "Paremti Stretchly",
       "desc2": "Stretchly yra nemokama. Tačiau galite paremti aukodami ir padėti mums toliau tobulinti Stretchly bei leisti kitą nemokamą programinę įrangą.",
       "desc1": "Moksliškai įrodyta, kad reguliarios pertraukos naudojantis kompiuteriu yra svarbios jūsų fizinei ir psichinei savijautai.",
       "loveStretchly": "Ar patinka Stretchly?"
@@ -120,7 +115,7 @@
     "openPreferences": "Atverti nuostatas",
     "getStarted": "Pradėti"
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "Pirmas ekranas",
     "1": "Antras ekranas",
     "2": "Trečias ekranas",
@@ -151,7 +146,7 @@
     "newVersion": "Nauja versija:",
     "notificationsInfo": "Sistemos pranešimas rodomas prieš pertraukėles, kad galėtumėte jam pasiruošti.",
     "notifications": "Pranešimai apie pertraukėles:",
-    "title": "Nuostatos rėmėjams",
+    "title": "Išplėstinės nuostatos",
     "showOnMonitor": "Rodyti pertraukėles",
     "screenInfo": "Kai pertraukų rodymas visuose monitoriuose yra išjungtas, galite pasirinkti, kuriame monitoriuje norite rodyti pertraukėles.",
     "showBreaksAsRegularWindows": "Rodyti pertraukėles kaip įprastus langus",
@@ -174,8 +169,6 @@
     "system": "Sistemos",
     "showBreaksAsRegularWindowsTitle": "Veikti kaip įprastas langas:",
     "showBreaksAsRegularWindowsInfo": "Įjungus šią funkciją, pertraukų langus bus galima fokusuoti, jie nebebus visada viršuje ir taip pat bus rodomi užduočių juostoje.",
-    "timeToBreakInTray": "Laikas pertraukai",
-    "showTimeToBreakInTray": "Rodyti laiką iki kitos pertraukos meniu juostos piktogramoje",
     "currentTimeInBreaks": "Dabartinis laikas",
     "showCurrentTimeInBreaks": "Rodyti vietinį laiką pertraukos lange",
     "showTrayIcon": "Rodyti meniu juostos ženkliuką",

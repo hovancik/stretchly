@@ -20,7 +20,7 @@
     "preferences": "Preferències",
     "syncPreferences": "Preferències de sincronització",
     "restoreDefaults": "Restaurar valors per defecte",
-    "contributorPreferences": "Preferències de Contribuïdor"
+    "advancedPreferences": "Preferències avançades"
   },
   "preferences": {
     "settings": {
@@ -65,7 +65,6 @@
       "reverie": "Somieig",
       "trayIcon": "Icona del menú:",
       "colour": "Color",
-      "invertedMonochrome": "Monocrom invertit",
       "graphiteCrystal": "Cristall de grafit",
       "greenClouds": "Núvols verds",
       "coffeeKisses": "Petons de cafè",
@@ -87,11 +86,7 @@
       "learnMore": "Per saber més de les funcions de Stretchly, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, "
     },
     "heart": {
-      "becomeContributor": "Fes-te Patron",
-      "alreadyContributor": "Ja soc un contribuïdor",
-      "authenticateUsing": "Autenticar usant:",
-      "contributorPreferences": "Preferències de Contribuïdor",
-      "syncPreferences": "Preferències de sincronització",
+      "supportStretchly": "Dona suport a Stretchly",
       "desc1": "Està científicament demostrat que fer pauses regulars mentre fem servir l'ordinador és important per a la nostra salut física i mental.",
       "loveStretchly": "T'agrada Stretchly?",
       "desc2": "Stretchly és gratuït. Però pots donar-nos suport fent donacions i ajudant-nos a continuar millorant Stretchly i llançar altre software gratis."
@@ -105,10 +100,10 @@
     },
     "title": "Preferències de Stretchly"
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "Primer monitor",
     "4": "Cinquè monitor",
-    "title": "Preferències de Contribuïdor",
+    "title": "Preferències avançades",
     "beforeLongBreak": "Pausa Llarga:",
     "newVersionNotification": "Notificar quan una nova versió estigui disponible",
     "customIdeas": "Idees personalitzades:",
@@ -149,8 +144,6 @@
     "showBreaksAsRegularWindowsInfo": "Si està activat, les finestres de Pausa es podran focalitzar-se, ja no estaran 'Sempre al davant' i també apareixeran a la barra de tasques.",
     "screen": "Monitor per Pauses:",
     "screenInfo": "Quan mostrar pauses a tots els monitors està desactivat, pots triar a quin vols mostrar les Pauses.",
-    "timeToBreakInTray": "Temps fins pausa",
-    "showTimeToBreakInTray": "Mostrar temps fins la següent pausa a la barra de menú",
     "currentTimeInBreaks": "Temps actual",
     "showCurrentTimeInBreaks": "Mostra l'hora local a la finestra de pausa",
     "1": "Segon monitor",

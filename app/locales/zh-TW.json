@@ -19,7 +19,7 @@
     "continue": "繼續",
     "cancel": "取消",
     "preferences": "偏好設定",
-    "contributorPreferences": "貢獻者偏好設定",
+    "advancedPreferences": "進階偏好設定",
     "syncPreferences": "同步偏好設定"
   },
   "break": {
@@ -82,7 +82,6 @@
       "trayIcon": "選單列圖示：",
       "colour": "色彩",
       "monochrome": "單色",
-      "invertedMonochrome": "負片單色",
       "transparentMode": "使用透明視窗",
       "snowWhite": "雪白",
       "reverie": "遐想"
@@ -91,7 +90,6 @@
       "tagline": "休息提醒軟體",
       "version": "版本 ",
       "latestVersion": "最新版 ",
-      "notifyNewVersion": "自動在 App 有更新時提醒",
       "learnMore": "如要深入了解 Stretchly 的功能，請查看教學文件、下載最新版或聯絡我們尋求支援， ",
       "ourWebsite": "造訪我們的網站",
       "dot": ".",
@@ -104,20 +102,16 @@
       "loveStretchly": "喜歡您的 Stretchly 嗎？",
       "desc1": "實驗證實，在使用電腦時規律休息，對您的身心健康非常重要。",
       "desc2": "Stretchly 免費使用。但您可以透過捐助給予我們支援，及幫我們繼續改進 Stretchly 並釋出其他自由軟體。",
-      "becomeContributor": "成為捐助者",
-      "alreadyContributor": "我已經是貢獻者了",
-      "authenticateUsing": "身分核對方式：",
-      "contributorPreferences": "貢獻者偏好設定",
-      "syncPreferences": "同步偏好設定"
+      "supportStretchly": "支持 Stretchly"
     }
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "第一顯示器",
     "1": "第二顯示器",
     "2": "第三顯示器",
     "3": "第四顯示器",
     "4": "第五顯示器",
-    "title": "貢獻者偏好設定",
+    "title": "進階偏好設定",
     "notifications": "休息通知：",
     "notificationsInfo": "在休息前顯示系統通知，以讓您準備好休息。",
     "beforeLongBreak": "長休息：",
@@ -166,8 +160,6 @@
     "currentTimeInBreaks": "當前時間",
     "screenInfo": "禁用所有顯示器顯示休息畫面，你可以選擇在哪個顯示器顯示休息畫面。",
     "showOnMonitor": "顯示休息時間",
-    "timeToBreakInTray": "休息時間",
-    "showTimeToBreakInTray": "在托盤圖標顯示下次休息時間",
     "showCurrentTimeInBreaks": "在休息畫面顯示當前時間",
     "showTrayIcon": "顯示選單列圖示",
     "toShowTrayIcon": "在選單列中顯示 Stretchly 圖示"

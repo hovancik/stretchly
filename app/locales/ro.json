@@ -17,7 +17,7 @@
     "toMiniBreak": "Pauză Mică",
     "toLongBreak": "Pauză lungă",
     "restoreDefaults": "Restabiliți setările de bază",
-    "contributorPreferences": "Preferințe pentru colaboratori",
+    "advancedPreferences": "Preferințe avansate",
     "miniBreakIn": "Pauză scurtă in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pauză lungă in $t(utils.seconds, {'count': {{seconds}} })",
     "warning": "Aceasta va restabili setările implicite ale aplicației și toate setările dvs. vor fi pierdute."
@@ -41,7 +41,6 @@
       "trayIcon": "Pictograma barei de meniu:",
       "colour": "Culoare",
       "monochrome": "Monocrom",
-      "invertedMonochrome": "Monocrom inversat",
       "snowWhite": "Albă ca zăpada",
       "appearance": "Aspect:",
       "sounds": "Sunete:",
@@ -63,11 +62,7 @@
     },
     "heart": {
       "loveStretchly": "Îți place Stretchly?",
-      "becomeContributor": "Deveniți un Patron",
-      "alreadyContributor": "Sunt deja un colaborator",
-      "authenticateUsing": "Autentificare folosind:",
-      "contributorPreferences": "Preferințele colaboratorilor",
-      "syncPreferences": "Sincronizați preferințele",
+      "supportStretchly": "Susțineți Stretchly",
       "desc1": "Este dovedit științific că luarea pauzelor regulate atunci când utilizați un computer este important pentru bunăstare fizică și mentală.",
       "desc2": "Stretchly este gratuit. Dar vă puteți oferi sprijinul donând și ajutându-ne să continuăm să îmbunătățim Stretchly și să lansăm alte programe gratuite."
     },
@@ -121,8 +116,8 @@
     "getStarted": "Start",
     "title": "Bun venit la Stretchly"
   },
-  "contributorPreferences": {
-    "title": "Preferințele colaboratorilor",
+  "advancedPreferences": {
+    "title": "Preferințe avansate",
     "notifications": "Notificări pentru pauze:",
     "newVersionNotification": "Notificați când noua versiune este disponibilă",
     "customIdeas": "Idei personalizate:",
@@ -158,8 +153,6 @@
     "naturalBreaksInfo": "Dacă monitorizarea timpului de inactivitate este activată în Preferințele principale, puteți specifica după ce timp pauzele sunt întrerupte.",
     "breakPostpone": "Amânarea pauzelor:",
     "breakPostponeInfo": "Dacă sunt activate în Preferințele principale, puteți amâna pauzele. Următoarele setări vă permit să specificați când, pentru cât timp și de câte ori puteți amâna o pauză.",
-    "timeToBreakInTray": "Timp pentru pauză",
-    "showTimeToBreakInTray": "Afișați timpul până la următoarea pauză în pictograma barei de meniu",
     "notificationsInfo": "Notificare de sistem afișată înainte de pauze pentru a vă permite să vă pregătiți pentru aceasta.",
     "beforeLongBreak": "Pauză lungă:",
     "beforeMiniBreak": "Pauză scurtă:",

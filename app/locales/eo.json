@@ -19,7 +19,7 @@
     "continue": "Daŭrigi",
     "cancel": "Nuligi",
     "preferences": "Agordoj",
-    "contributorPreferences": "Kontribuantaj Agordoj",
+    "advancedPreferences": "Altnivelaj agordoj",
     "syncPreferences": "Sinkronigi Agordojn"
   },
   "break": {
@@ -83,7 +83,6 @@
       "trayIcon": "Menubreta bildsimbolo:",
       "colour": "Kolora",
       "monochrome": "Unukolora",
-      "invertedMonochrome": "Inversigita unukolora",
       "snowWhite": "Neĝblanka",
       "reverie": "Revo"
     },
@@ -91,7 +90,6 @@
       "tagline": "La aplikaĵo por memorigi pri paŭzoj",
       "version": "Versio ",
       "latestVersion": "Plej freŝa versio ",
-      "notifyNewVersion": "Aŭtomate sciigi kiam ĝisdatiginta",
       "learnMore": "Por lerni pli pri ebloj de Stretchly, spekti instruilon, elŝuti la plej freŝan version, aŭ kontakti nin por subteno, ",
       "ourWebsite": "visitu nian retejon",
       "dot": ".",
@@ -104,20 +102,16 @@
       "loveStretchly": "Ĉu vi amas vian Stretchly?",
       "desc1": "Fari oftajn paŭzojn dum vi uzas komputilon estas science montrata importi por via korpa kaj mensa sano.",
       "desc2": "Stretchly estas senpaga. Sed, vi povas asisti per donaci kaj helpi nin daŭrigi plibonigi Stretchly kaj eldoni aliajn senpagajn aplikaĵojn.",
-      "becomeContributor": "Iĝi Patron",
-      "alreadyContributor": "Mi jam estas kontribuanto",
-      "authenticateUsing": "Aŭtentigi per:",
-      "contributorPreferences": "Kontribuantaj Agordoj",
-      "syncPreferences": "Sinkronigi Agordojn"
+      "supportStretchly": "Subtenu Stretchly"
     }
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "Unua ekrano",
     "1": "Dua ekrano",
     "2": "Tria ekrano",
     "3": "Kvara ekrano",
     "4": "Kvina ekrano",
-    "title": "Kontribuantaj Agordoj",
+    "title": "Altnivelaj agordoj",
     "notifications": "Paŭzaj sciigoj:",
     "notificationsInfo": "Sistema sciigo aperas antaŭ paŭzoj por permesi vin pretigi.",
     "beforeLongBreak": "Longa Paŭzo:",
@@ -165,8 +159,6 @@
     "screen": "Ekrano por Paŭzoj:",
     "cursor": "Sekvi kursoron",
     "showOnMonitor": "Montri Paŭzojn sur",
-    "timeToBreakInTray": "Tempo por paŭzi",
-    "showTimeToBreakInTray": "Montri tempon al la sekva paŭzo en menuzono-ikono",
     "showTrayIcon": "Montri menuzono-ikonon",
     "toShowTrayIcon": "Montri Stretchly-ikonon en la menuzono",
     "currentTimeInBreaks": "Nuna horo",

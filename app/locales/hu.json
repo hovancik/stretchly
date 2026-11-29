@@ -19,7 +19,7 @@
     "continue": "Folytatás",
     "cancel": "Mégsem",
     "preferences": "Beállítások",
-    "contributorPreferences": "Támogatói beállítások",
+    "advancedPreferences": "Speciális beállítások",
     "syncPreferences": "Beállítások szinkronizálása"
   },
   "break": {
@@ -83,7 +83,6 @@
       "trayIcon": "Menüsáv ikon:",
       "colour": "Színes",
       "monochrome": "Egyszínű",
-      "invertedMonochrome": "Fordított egyszínű",
       "snowWhite": "Hófehér",
       "transparentMode": "Áttetszőség bekapcsolása",
       "reverie": "Álmodozás",
@@ -97,7 +96,6 @@
       "tagline": "A szünet emlékeztető alkalmazás",
       "version": "Verzió: ",
       "latestVersion": "Legfrissebb verzió: ",
-      "notifyNewVersion": "Automatikus értesítés új verziók esetén",
       "learnMore": "Ahhoz, hogy többet tudj meg a Stretchly funkciókról, útmutatókat nézz meg, letöltsd a legfrissebb verziót vagy, hogy írj az ügyfélszolgálatunknak, ",
       "ourWebsite": "látogasd meg a weboldalunkat",
       "dot": ".",
@@ -110,15 +108,11 @@
       "loveStretchly": "Szereted a Stretchlyt?",
       "desc1": "A számítógép használat közben tartott rendszeres szünetek tudományosan bizonyítottan fontosak a testi és szellemi jólét fenntartásához.",
       "desc2": "A Stretchly alkalmazás ingyenes, de támogathatsz minket, hogy továbbra is fejleszteni tudjuk a Stretchlyt és egyéb ingyenes szoftvereinket.",
-      "becomeContributor": "Legyél támogató (Patreon)",
-      "alreadyContributor": "Már támogató vagyok",
-      "authenticateUsing": "Azonosítás a következővel:",
-      "contributorPreferences": "Támogatói beállítások",
-      "syncPreferences": "Beállítások szinkronizálása"
+      "supportStretchly": "A Stretchly támogatása"
     }
   },
-  "contributorPreferences": {
-    "title": "Támogatói beállítások",
+  "advancedPreferences": {
+    "title": "Speciális beállítások",
     "notifications": "Szünet értesítések:",
     "notificationsInfo": "A lent megadott időpontban értesítés fog érkezni, hogy felkészülhess a szünetekre.",
     "beforeLongBreak": "Hosszú szünet előtt:",
@@ -167,8 +161,6 @@
     "cursor": "Egérmutató követése",
     "showOnMonitor": "Szünetek megjelenítése",
     "primary": "Elsődleges monitor",
-    "timeToBreakInTray": "Hátralévő idő szünetig",
-    "showTimeToBreakInTray": "Mutassa a következő szünetig hátralévő időt a tálca ikonon",
     "breakWindowSize": "Szünet ablak mérete",
     "breakWindowSizeInfo": "A képernyő hány százalékát töltse ki a szünet ablak?",
     "opacity": "Áttetszőség:",

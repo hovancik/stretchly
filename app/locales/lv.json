@@ -1,5 +1,5 @@
 {
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "Pirmais monitors",
     "1": "Otrais monitors",
     "2": "Trešais monitors",
@@ -31,7 +31,7 @@
     "breakWindowWidth": "Platums:",
     "system": "Sistēmas",
     "notifications": "Pātraukumu paziņojumi:",
-    "title": "Atbalstītāju Iestatījumi",
+    "title": "Papildu iestatījumi",
     "maxPostpones": "Maksimālais atlikšanu skaits:",
     "naturalBreaksInfo": "Ja pārtraukumu apstādināšana, kamēr dators netiek lietots ir ieslēgta galvenajos Iestatījumos, jūs variet norādīt pēc cik ilga laika apstādināt pārtraukumus.",
     "longBreaks": "Garie Pārtraukumi:",
@@ -53,8 +53,6 @@
     "showOnMonitor": "Rādīt pārtraukumus uz",
     "screenInfo": "Kad pārtraukumus nerāda uz visiem ekrāniem, Jūs varat izvēlēties uz kura ekrāna pārtraukums tiks rādīts.",
     "screen": "Monitors pārtraukumiem:",
-    "timeToBreakInTray": "Laiks pārtraukumam",
-    "showTimeToBreakInTray": "Rādīt laiku līdz nākamajam pārtraukumam izvēlnes joslas ikonā",
     "currentTimeInBreaks": "Pašreizējais laiks",
     "showCurrentTimeInBreaks": "Rādīt pašreizējo vietējo laiku pātraukuma logā"
   },
@@ -62,7 +60,7 @@
     "syncPreferences": "Iestatījumu Sinhronizācija",
     "resetBreaks": "Sākt Pārtraukumus no jauna",
     "indefinitely": "Bezgalīgi",
-    "contributorPreferences": "Atbalstītāju Iestatījumi",
+    "advancedPreferences": "Papildu iestatījumi",
     "preferences": "Iestatījumi",
     "cancel": "Atcelt",
     "continue": "Turpināt",
@@ -129,7 +127,6 @@
     "theme": {
       "windChime": "Vēja zvani",
       "snowWhite": "Sniegbalta",
-      "invertedMonochrome": "Melnbalta (invertēta)",
       "monochrome": "Melnbalta",
       "colour": "Krāsaina",
       "trayIcon": "Rīkjoslas ikona:",
@@ -153,14 +150,10 @@
       "settings": "Iestatījumi"
     },
     "heart": {
-      "contributorPreferences": "Atbalstītāju Iestatījumi",
-      "authenticateUsing": "Autentificēties ar:",
-      "becomeContributor": "Kļūt par atbalstītāju",
-      "alreadyContributor": "Jau atbalstu stretchly",
+      "supportStretchly": "Atbalstīt Stretchly",
       "desc2": "Stretchly ir bezmaksas. Jūs variet atbalstīt mūs ar ziedojumiem, kuri palīdzēs mums turpināt uzlabot Stretchly un būvēt citus bezmaksas rīkus.",
       "desc1": "Regulāri pārtraukumi, lietojot datoru, ir zinātniski pierādīti kā svarīgi, lai uzturētu gan fizisko, gan garīgo labkājību.",
-      "loveStretchly": "Mīli savu Stretchly?",
-      "syncPreferences": "Iestatījumu Sinhronizācija"
+      "loveStretchly": "Mīli savu Stretchly?"
     },
     "about": {
       "designedBy": "Logotipu un lietotāju saskarnes dizainu veidojis Colin Shanley",
@@ -169,7 +162,6 @@
       "dot": ".",
       "ourWebsite": "apmeklē mūsu mājaslapu",
       "learnMore": "Lai uzzinātu vairāk par Stretchly, skatītos pamācības, lejupielādētu jaunāko versiju vai sazinātos ar mums, ",
-      "notifyNewVersion": "Automātiski ziņot par aplikācijas atjauninājumiem",
       "latestVersion": "Jaunākā versija ",
       "version": "Versija ",
       "tagline": "Pārtraukumu atgādinātājs",

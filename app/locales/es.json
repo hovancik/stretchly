@@ -19,7 +19,7 @@
     "continue": "Continuar",
     "cancel": "Cancelar",
     "preferences": "Configuración",
-    "contributorPreferences": "Configuración de colaborador",
+    "advancedPreferences": "Preferencias avanzadas",
     "syncPreferences": "Configuración de sincronización"
   },
   "break": {
@@ -84,7 +84,6 @@
       "trayIcon": "Icono de barra de menú:",
       "colour": "Color",
       "monochrome": "Monocromático",
-      "invertedMonochrome": "Monocromático invertido",
       "snowWhite": "Blanco nieve",
       "reverie": "Ensueño",
       "silence": "Silencio",
@@ -97,7 +96,6 @@
       "tagline": "Aplicación para notificar cuándo hacer descansos",
       "version": "Versión ",
       "latestVersion": "Última versión ",
-      "notifyNewVersion": "Notificar automáticamente las actualizaciones en la aplicación",
       "learnMore": "Para obtener más información sobre las funciones de Stretchly, vea un tutorial, descargue la última versión o contáctenos para obtener ayuda, ",
       "ourWebsite": "visite nuestro sitio web",
       "dot": ".",
@@ -110,20 +108,16 @@
       "loveStretchly": "¿Te encanta tu Stretchly?",
       "desc1": "Está científicamente comprobado que tomar descansos regulares al usar una computadora es importante para su bienestar físico y mental.",
       "desc2": "Stretchly es gratis. Pero puedes brindar tu apoyo donando y ayudándonos a continuar mejorando Stretchly y lanzando otro software gratuito.",
-      "becomeContributor": "Conviértete en un patrocinador",
-      "alreadyContributor": "Ya soy colaborador",
-      "authenticateUsing": "Autenticar usando:",
-      "contributorPreferences": "Configuración de colaborador",
-      "syncPreferences": "Configuración de sincronización"
+      "supportStretchly": "Apoyar a Stretchly"
     }
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "Primer monitor",
     "1": "Segundo monitor",
     "2": "Tercer monitor",
     "3": "Cuarto monitor",
     "4": "Quinto monitor",
-    "title": "Configuración de colaborador",
+    "title": "Preferencias avanzadas",
     "notifications": "Notificaciones de descansos:",
     "notificationsInfo": "Las notificaciones del sistema se muestran antes de los descansos para que te prepares para ellos.",
     "beforeLongBreak": "Descanso largo:",
@@ -171,8 +165,6 @@
     "screen": "Monitor para descansos:",
     "showBreaksAsRegularWindows": "Muestra descansos como ventanas normales",
     "showBreaksAsRegularWindowsInfo": "Cuando está habilitado, las ventanas de descanso podrán recibir foco; ya no estarán \"Siempre en primer plano\" y también aparecerán en la barra de tareas.",
-    "timeToBreakInTray": "Hora de descansar",
-    "showTimeToBreakInTray": "Muestra la hora del siguiente descanso en el icono de la barra de menú",
     "currentTimeInBreaks": "Hora actual",
     "showCurrentTimeInBreaks": "Mostrar la hora local actual en la ventana de descanso",
     "showTrayIcon": "Mostrar icono en la bandeja del sistema",

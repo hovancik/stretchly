@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- `hideSyncPreferences` preference to hide Sync Preferences from the tray menu
 - `breakBackgroundImage` and `breakImageFolder` advanced preferences for random local background images in Mini and Long breaks, loaded at startup with logged fallback on failure
 - `pauseBreaksDurations` advanced preference to customize timed pause options and their shortcuts
 - CLI commands to postpone, skip and finish the current break
@@ -17,8 +18,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Do Not Disturb monitoring (`monitorDnd`) now keeps the break timer running while Do Not Disturb is on and shows an overdue break right after it ends, instead of resetting the timer
 
 ### Fixed
+- detect Do Not Disturb on macOS 27 and later using active Focus assertions, with Full Disk Access guidance when access is denied
+- open preferences windows now show restored values immediately
 - fix styling when using different Mini and Long break colors
-- fix maximum postpones controls saving incorrect counts in Contributor Preferences
+- fix maximum postpones controls saving incorrect counts in Advanced Preferences
 - fix debug file and folder links when paths contain HTML special characters
 - fix custom break images when the user data path contains URL special characters
 - fix snap startup crash
@@ -30,6 +33,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - timed manual pauses now keep idle monitoring active when natural breaks are enabled and wait for activity if the pause expires while idle
 - timed manual pauses now preserve the pending break deadline, including on early resume, instead of restarting the break interval
 - `appExclusions` with `"rule": "pause"` now preserves the pending break deadline like Do Not Disturb, instead of restarting the interval when the exclusion ends
+- Advanced Preferences and Sync Preferences are available from the tray menu
+- renamed Contributor Preferences to Advanced Preferences
 - renamed break preferences to use `miniBreak` and `longBreak`, and end-sound preferences to `miniBreakEndSound` and `longBreakEndSound`; existing settings migrate automatically
 - tray menu shows configured shortcuts beside matching actions
 - macOS Ventura (13) or later is now required

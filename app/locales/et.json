@@ -161,7 +161,6 @@
       "enableSounds": "Luba helid",
       "sounds": "Helid:",
       "trayIcon": "Menüüriba ikoon:",
-      "invertedMonochrome": "Pööratud mustvalge",
       "crystalGlass": "Kristallklaas",
       "coffeeKisses": "Kohvisuudlused",
       "ticToc": "Tik-tak",
@@ -213,14 +212,10 @@
     },
     "title": "Stretchly Seaded",
     "heart": {
-      "becomeContributor": "Hakka toetajaks",
+      "supportStretchly": "Toeta Stretchlyt",
       "desc1": "On teaduslikult tõestatud, et arvutit kasutades on regulaarsed pausid olulised nii sinu füüsilise kui ka vaimse heaolu jaoks.",
-      "authenticateUsing": "Autentimine toimub kasutades:",
       "loveStretchly": "Kas armastad oma Stretchlyt?",
-      "desc2": "Stretchly on tasuta. Kuid sa saad toetada meie arendust, tehes annetuse ja aidates meil jätkata Stretchly täiustamist ning välja anda teisi tasuta tarkvaratooteid.",
-      "contributorPreferences": "Kaasautori seaded",
-      "alreadyContributor": "Olen juba kaasautor",
-      "syncPreferences": "Sünkroniseerimise seaded"
+      "desc2": "Stretchly on tasuta. Kuid sa saad toetada meie arendust, tehes annetuse ja aidates meil jätkata Stretchly täiustamist ning välja anda teisi tasuta tarkvaratooteid."
     },
     "settings": {
       "language": "Vali keel:",
@@ -242,7 +237,7 @@
       "about": "Info"
     }
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "breakWindowHeight": "Kõrgus:",
     "longBreakStartSound": "Anna pika pausi alguses heliga märku",
     "customIdeasInfo": "Võimaldab kasutada kohandatud pausiideid, muutes konfiguratsioonifaili. (Kogenenud kasutajatele.)",
@@ -253,7 +248,7 @@
     "4": "Viies monitor",
     "screen": "Monitor pauside jaoks:",
     "showTrayIcon": "Kuva süsteemisalve ikoon",
-    "title": "Kaasautori seaded",
+    "title": "Täpsemad seaded",
     "appearance": "Kujundus:",
     "newVersionNotification": "Teavita kui uus versioon on saadaval",
     "1": "Teine monitor",
@@ -264,7 +259,6 @@
     "longBreaks": "Pikad pausid:",
     "toShowTrayIcon": "Kuva Stretchly ikoon süsteemisalves",
     "naturalBreaksInfo": "Kui peamistes eelistustes on süsteemi passiivsuse jälgimine lubatud, saate määrata, mis aja möödudes pausid peatada.",
-    "timeToBreakInTray": "Aeg paus teha",
     "3": "Neljas monitor",
     "showWelcomeWindow": "Kuva tervitusaken järgmisel käivitamisel",
     "breakWindowSize": "Pausiakna suurus",
@@ -275,7 +269,6 @@
     "postponeFor": "Lükka edasi:",
     "showBreaksAsRegularWindowsInfo": "Kui see on sisse lülitatud, muutuvad pausiaknad fookustatavaks, need ei ole enam \"Alati pealmised\" ja ilmuvad ka tegumiribale.",
     "breakWindowWidth": "Laius:",
-    "showTimeToBreakInTray": "Kuva menüüriba ikoonil aeg järgmise pausini",
     "breakWindowSizeInfo": "Mitu protsenti ekraanist peaks pausiaken peitma?",
     "useIdeasFromSettings": "Kasuta konfiguratsioonifaili pausiideid",
     "screenInfo": "Kui pauside kuvamine kõigil monitoridel on keelatud, saad valida, millisel soovid oma pause kuvada.",
@@ -475,7 +468,7 @@
     "resume": "Jätka pausidega",
     "cancel": "Katkesta",
     "toMiniBreak": "Lühike paus",
-    "contributorPreferences": "Kaasautorite eelistused",
+    "advancedPreferences": "Täpsemad seaded",
     "quitStretchly": "Sulge Stretchly",
     "toolTipHeader": "Stretchly - Puhkehetkede meeldetuletusrakendus",
     "longBreakIn": "Pika pausini on jäänud $t(utils.seconds, {'count': {{seconds}} })",

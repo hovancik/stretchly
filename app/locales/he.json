@@ -47,7 +47,6 @@
       "version": "גרסה ",
       "ourWebsite": "אפשר לבקר באתר שלנו",
       "learnMore": "כדי ללמוד עוד על התכונות של Stretchly, לצפות בהדרכה, להוריד את הגרסה העדכנית או ליצור איתנו קשר לקבלת תמיכה, ",
-      "notifyNewVersion": "הודע אוטומטית על עדכונים",
       "latestVersion": "גרסה אחרונה ",
       "janH": "יאן הוֹבַנְציק",
       "checkNewVersion": "לבדוק אוטומטית אם יש עדכונים ליישום"
@@ -55,11 +54,7 @@
     "heart": {
       "loveStretchly": "אהבת את Stretchly?",
       "desc1": "לקיחת הפסקות קצובות מהשימוש במחשב הוכחה מדעית כחשובה לבריאות הגופנית והנפשית.",
-      "authenticateUsing": "הזדהות דרך:",
-      "syncPreferences": "העדפות סנכרון",
-      "alreadyContributor": "כבר מתבצעת על ידי תרומה קבועה",
-      "contributorPreferences": "העדפות תורמים",
-      "becomeContributor": "להפוך לפטרון",
+      "supportStretchly": "תמיכה ב־Stretchly",
       "desc2": "‏Stretchly היא תוכנה חופשית. עם זאת, כן אפשר לתרום בשביל להביע תמיכה, וכך גם לעזור לנו לשפר את Stretchly ולפתח עוד תוכנה חופשית."
     },
     "theme": {
@@ -71,7 +66,6 @@
       "coffeeKisses": "נשיקות קפה",
       "greenClouds": "עננים ירוקים",
       "appearance": "מראה:",
-      "invertedMonochrome": "מונוכרומטי הפוך",
       "monochrome": "מונוכרומטי",
       "trayIcon": "סמל בתפריט:",
       "ticToc": "טיק טק",
@@ -96,7 +90,7 @@
   },
   "main": {
     "syncPreferences": "העדפות סנכרון",
-    "contributorPreferences": "העדפות מיוחדות לתורמים",
+    "advancedPreferences": "העדפות מתקדמות",
     "preferences": "העדפות",
     "cancel": "ביטול",
     "continue": "אישור",
@@ -117,7 +111,7 @@
     "resumingBreaks": "חידוש ההפסקות",
     "toolTipHeader": "‏Stretchly - היישום שמזכיר לך לקחת הפסקה"
   },
-  "contributorPreferences": {
+  "advancedPreferences": {
     "0": "הצג הראשון",
     "1": "הצג השני",
     "2": "הצג השלישי",
@@ -165,14 +159,12 @@
     "beforeLongBreak": "הפסקה ארוכה:",
     "notificationsInfo": "הודעת מערכת מוצגת לפני הפסקות כדי להתכונן אליה.",
     "notifications": "התראות הפסקה:",
-    "title": "העדפות תורמים",
+    "title": "העדפות מתקדמות",
     "cursor": "מעקב אחר הסמן",
     "primary": "הצג הראשי",
     "showOnMonitor": "להציג הפסקות אצל",
     "screenInfo": "כאשר הצגת הפסקות על כל הצגים מושבתת, ניתן לבחור באיזה צג להציג את ההפסקות שלך.",
     "screen": "צג להפסקות:",
-    "timeToBreakInTray": "זמן עד ההפסקה",
-    "showTimeToBreakInTray": "הצגת הזמן עד להפסקה הבאה בסמל שבסרגל התפריטים",
     "currentTimeInBreaks": "השעה הנוכחית",
     "showCurrentTimeInBreaks": "הצגת השעה המקומית הנוכחית בחלון ההפסקה",
     "showTrayIcon": "הצגת סמל בשורת המערכת",
