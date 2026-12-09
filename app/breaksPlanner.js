@@ -244,12 +244,65 @@ class BreaksPlanner extends EventEmitter {
   }
 
   _restorePendingBreak () {
+    this._advancePendingBreak()
     const { reference, deadline } = this.pendingBreak
     this.pendingBreak = null
     this.scheduler.cancel()
     const delay = Math.max(deadline - Date.now(), 100)
     this.scheduler = new Scheduler(() => this.emit(reference), delay, reference)
     this.scheduler.plan()
+  }
+
+  _advancePendingBreak () {
+    if (!this.settings.get('miniBreak') || !this.settings.get('longBreak')) return
+
+    const { reference, deadline } = this.pendingBreak
+
+    function getType () {
+      if (reference.includes('LongBreak')) {
+        return 'longBreak'
+      } else if (reference.includes('MiniBreak')) {
+        return 'miniBreak'
+      } else {
+        return null
+      }
+    }
+
+    const type = getType()
+    if (!type) return
+
+    const notificationInterval = reference.endsWith('Notification')
+      ? this.settings.get(`${type}NotificationInterval`)
+      : 0
+    const firstBreakDeadline = deadline + notificationInterval
+    const interval = this.settings.get('miniBreakInterval')
+    if (!Number.isFinite(interval) || interval <= 0) return
+
+    const elapsedIntervals = Math.floor((Date.now() - firstBreakDeadline) / interval)
+    if (elapsedIntervals < 1) return
+
+    const longBreakEvery = this.settings.get('longBreakInterval') + 1
+    if (!Number.isInteger(longBreakEvery) || longBreakEvery < 1) return
+
+    const lastLongOffset = elapsedIntervals - ((this.breakNumber + elapsedIntervals) % longBreakEvery)
+    const breakOffset = lastLongOffset >= 0 ? lastLongOffset : elapsedIntervals
+    if (breakOffset === 0) return
+
+    const breakNumber = this.breakNumber + breakOffset
+    const breakType = breakNumber % longBreakEvery === 0 ? 'longBreak' : 'miniBreak'
+    const breakDeadline = firstBreakDeadline + breakOffset * interval
+    const shouldNotify = this.settings.get(`${breakType}Notification`)
+    const breakNotificationInterval = shouldNotify
+      ? this.settings.get(`${breakType}NotificationInterval`)
+      : 0
+    const capitalizedType = breakType === 'longBreak' ? 'LongBreak' : 'MiniBreak'
+
+    this.breakNumber = breakNumber
+    this.postponesNumber = 0
+    this.pendingBreak = {
+      reference: shouldNotify ? `start${capitalizedType}Notification` : `start${capitalizedType}`,
+      deadline: breakDeadline - breakNotificationInterval
+    }
   }
 
   clear () {

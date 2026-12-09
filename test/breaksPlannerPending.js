@@ -394,6 +394,86 @@ describe('breaksPlanner pending breaks', () => {
     })
   })
 
+  describe('mixed-break cadence after a pause', () => {
+    const prepareMixedBreaks = (longBreakInterval) => {
+      settings.set('miniBreak', true)
+      settings.set('longBreak', true)
+      settings.set('longBreakInterval', longBreakInterval)
+      settings.set('longBreakNotification', false)
+      planner.clear()
+      planner.nextBreak()
+    }
+
+    const pause = (source) => {
+      if (source === 'timed manual pause') {
+        planner.on('resumeBreaks', () => planner.resume())
+        planner.pause(25000)
+      } else {
+        start(source)
+      }
+    }
+
+    const resume = (source) => {
+      vi.advanceTimersByTime(25000)
+      if (source !== 'timed manual pause') finish(source)
+    }
+
+    it.each(['DND', 'app exclusion', 'timed manual pause'])('skips overdue mini-break slots for %s', (source) => {
+      prepareMixedBreaks(2)
+      const started = vi.fn()
+      planner.on('startMiniBreak', started)
+
+      pause(source)
+      resume(source)
+
+      expect(planner.breakNumber).toBe(2)
+      expect(planner.scheduler.reference).toBe('startMiniBreak')
+      vi.advanceTimersByTime(100)
+      expect(started).toHaveBeenCalledTimes(1)
+
+      planner.nextBreak()
+      expect(planner.breakNumber).toBe(3)
+      expect(planner.scheduler.reference).toBe('startLongBreak')
+      expect(planner.scheduler.timeLeft).toBe(10000)
+    })
+
+    it('prioritizes the latest overdue long break over later mini breaks', () => {
+      prepareMixedBreaks(1)
+      const started = vi.fn()
+      planner.on('startLongBreak', started)
+
+      start('DND')
+      vi.advanceTimersByTime(35000)
+      finish('DND')
+
+      expect(planner.breakNumber).toBe(2)
+      expect(planner.scheduler.reference).toBe('startLongBreak')
+      vi.advanceTimersByTime(100)
+      expect(started).toHaveBeenCalledTimes(1)
+    })
+
+    it('uses the selected overdue break type notification', () => {
+      prepareMixedBreaks(1)
+      settings.set('longBreakNotification', true)
+      settings.set('longBreakNotificationInterval', 2000)
+      const notification = vi.fn(() => planner.nextBreakAfterNotification())
+      const started = vi.fn()
+      planner.on('startLongBreakNotification', notification)
+      planner.on('startLongBreak', started)
+
+      start('DND')
+      vi.advanceTimersByTime(25000)
+      finish('DND')
+
+      expect(planner.scheduler.reference).toBe('startLongBreakNotification')
+      vi.advanceTimersByTime(100)
+      expect(notification).toHaveBeenCalledTimes(1)
+      expect(started).not.toHaveBeenCalled()
+      vi.advanceTimersByTime(2000)
+      expect(started).toHaveBeenCalledTimes(1)
+    })
+  })
+
   describe('notification and break scheduling', () => {
     it.each([
       ['DND', 'miniBreak', 'MiniBreak'],
