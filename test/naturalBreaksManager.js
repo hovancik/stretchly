@@ -68,6 +68,18 @@ describe('naturalBreaksManager', function () {
     naturalBreaksManager.timer.should.be.equal(timer)
   })
 
+  it('uses fallback while powerMonitor has only reported 0', () => {
+    naturalBreaksManager._idleSeconds(0, () => 400).should.be.equal(400)
+    naturalBreaksManager.powerMonitorWorks.should.be.equal(false)
+  })
+
+  it('stops using fallback once powerMonitor reports idle time', () => {
+    naturalBreaksManager._idleSeconds(0, () => 400).should.be.equal(400)
+    naturalBreaksManager._idleSeconds(3, () => 400).should.be.equal(3)
+    naturalBreaksManager.powerMonitorWorks.should.be.equal(true)
+    naturalBreaksManager._idleSeconds(0, () => 400).should.be.equal(0)
+  })
+
   afterEach(async () => {
     naturalBreaksManager.stop()
     naturalBreaksManager = null
