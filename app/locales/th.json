@@ -253,6 +253,6 @@
     "newVersionAvailable": "เวอร์ชันใหม่ออกมาแล้ว!"
   },
   "utils": {
-    "none_other": ""
+    "none_other": "{{count}}"
   }
 }
