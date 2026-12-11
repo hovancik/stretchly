@@ -178,23 +178,23 @@
   "utils": {
     "remaining": "{{count}} rămase",
     "oclock_one": "{{count}} oră",
-    "oclock_few": "",
+    "oclock_few": "ora {{count}}",
     "oclock_other": "{{count}} oră",
     "seconds_one": "{{count}} secunde",
-    "seconds_few": "",
+    "seconds_few": "{{count}} secunde",
     "seconds_other": "{{count}} secunde",
     "percent_one": "{{count}} la sută",
-    "percent_few": "",
+    "percent_few": "{{count}} la sută",
     "percent_other": "{{count}} la sută",
     "inAbout": "in aproape {{count}}",
     "none_one": "{{count}}",
-    "none_few": "",
+    "none_few": "{{count}}",
     "none_other": "{{count}}",
     "hours_one": "{{count}} ora",
-    "hours_few": "",
+    "hours_few": "{{count}} ore",
     "hours_other": "{{count}} ore",
     "minutes_one": "{{count}} minute",
-    "minutes_few": "",
+    "minutes_few": "{{count}} minute",
     "minutes_other": "{{count}} minute"
   },
   "statusMessages": {
@@ -206,7 +206,7 @@
     "nextMiniBreak": "Următoarea pauză scurtă",
     "appExclusion": "Regula de excludere a aplicației",
     "afterMiniBreak_one": "după {{count}} pauza scurtă",
-    "afterMiniBreak_few": "",
+    "afterMiniBreak_few": "după {{count}} pauze scurte",
     "afterMiniBreak_other": "după {{count}} pauze scurte"
   },
   "miniBreakIdeas": {

@@ -14,7 +14,7 @@
   },
   "statusMessages": {
     "afterMiniBreak_one": "након {{count}} кратке",
-    "afterMiniBreak_few": "",
+    "afterMiniBreak_few": "након {{count}} кратке паузе",
     "afterMiniBreak_other": "након {{count}} кратких",
     "nextLongBreak": "Следећа дуга пауза је"
   },

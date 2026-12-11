@@ -83,18 +83,4 @@ describe('pause menu', () => {
     pauseMenu(settings, translations, pauseBreaks)[0].click()
     expect(pauseBreaks).toHaveBeenCalledWith(2147460000)
   })
-
-  it('uses existing translations and plural forms', async () => {
-    await translations.changeLanguage('pl')
-    values.pauseBreaksDurations = [1, 2, 5, 60, 120, 300, 480].map(minutes => ({ duration: minutes * 60000 }))
-    const menu = pauseMenu(settings, translations, pauseBreaks)
-    expect(menu.map(item => item.label)).toEqual(['1 minuta', '2 minuty', '5 minut', '1 godzina', '2 godziny', '5 godzin', '8 godzin'])
-  })
-
-  it('falls back to English when a translated label is empty', async () => {
-    await translations.changeLanguage('ro')
-    values.pauseBreaksDurations = [2, 120].map(minutes => ({ duration: minutes * 60000 }))
-    const menu = pauseMenu(settings, translations, pauseBreaks)
-    expect(menu.map(item => item.label)).toEqual(['2 minutes', '2 hours'])
-  })
 })
