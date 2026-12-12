@@ -32,7 +32,6 @@ import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
-import { usesOverlayFullscreen, overlayFullscreenWindowOptions, overlayFullscreenBounds } from './utils/kioskMode.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -658,15 +657,6 @@ function startPowerMonitoring () {
   powerMonitor.on('unlock-screen', onResumeOrUnlock)
 }
 
-function isOverlayFullscreen (showBreaksAsRegularWindows) {
-  return usesOverlayFullscreen({
-    platform: process.platform,
-    fullscreen: settings.get('fullscreen'),
-    useKioskMode: settings.get('useKioskMode'),
-    showBreaksAsRegularWindows
-  })
-}
-
 function closeWindows (windowArray) {
   for (const window of windowArray) {
     if (!window || window.isDestroyed()) {
@@ -943,6 +933,9 @@ function startMiniBreak () {
   const contentDisplayId = displayManager.getContentDisplayId()
   const useContentScreen = settings.get('allScreens') && !showBreaksAsRegularWindows && contentDisplayId !== -1
   const emitOnId = useContentScreen ? contentDisplayId : 0
+  const macFullscreenBreaks = process.platform === 'darwin' && !showBreaksAsRegularWindows && settings.get('fullscreen')
+  const useKioskMode = macFullscreenBreaks && settings.get('useKioskMode')
+  const coverDisplay = macFullscreenBreaks && !settings.get('useKioskMode')
 
   for (let localDisplayId = 0; localDisplayId < displayManager.getDisplayCount(); localDisplayId++) {
     const isBlank = useContentScreen && localDisplayId !== contentDisplayId
@@ -971,9 +964,14 @@ function startMiniBreak () {
       }
     }
 
-    const overlayFullscreen = isOverlayFullscreen(showBreaksAsRegularWindows)
-    if (overlayFullscreen) {
-      Object.assign(windowOptions, overlayFullscreenWindowOptions(displayManager.getDisplayBounds(localDisplayId)))
+    const displayBounds = displayManager.getDisplayBounds(localDisplayId)
+    if (coverDisplay) {
+      Object.assign(windowOptions, displayBounds, {
+        enableLargerThanScreen: true,
+        roundedCorners: false,
+        titleBarStyle: 'default',
+        titleBarOverlay: false
+      })
     } else if (settings.get('fullscreen') && process.platform !== 'darwin') {
       windowOptions.width = displayManager.getDisplayWidth(localDisplayId)
       windowOptions.height = displayManager.getDisplayHeight(localDisplayId)
@@ -985,8 +983,8 @@ function startMiniBreak () {
     }
 
     let miniBreakWinLocal = new BrowserWindow(windowOptions)
-    if (overlayFullscreen) {
-      miniBreakWinLocal.setBounds(overlayFullscreenBounds(windowOptions))
+    if (coverDisplay) {
+      miniBreakWinLocal.setBounds(displayBounds)
     } else {
       // seems to help with multiple-displays problems
       miniBreakWinLocal.setSize(windowOptions.width, windowOptions.height)
@@ -1013,9 +1011,7 @@ function startMiniBreak () {
         } else {
           miniBreakWinLocal.setMinimizable(false)
           miniBreakWinLocal.setClosable(false)
-          if (!overlayFullscreen) {
-            miniBreakWinLocal.setKiosk(settings.get('fullscreen'))
-          }
+          miniBreakWinLocal.setKiosk(useKioskMode)
         }
       }
       if (localDisplayId === emitOnId) {
@@ -1033,7 +1029,7 @@ function startMiniBreak () {
 
     miniBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
-    if (!(process.platform === 'darwin' && !showBreaksAsRegularWindows && settings.get('fullscreen') && !overlayFullscreen)) {
+    if (!useKioskMode) {
       miniBreakWinLocal.setVisibleOnAllWorkspaces(true)
     }
     miniBreakWinLocal.setAlwaysOnTop(!showBreaksAsRegularWindows, 'pop-up-menu')
@@ -1123,6 +1119,9 @@ function startLongBreak () {
   const contentDisplayId = displayManager.getContentDisplayId()
   const useContentScreen = settings.get('allScreens') && !showBreaksAsRegularWindows && contentDisplayId !== -1
   const emitOnId = useContentScreen ? contentDisplayId : 0
+  const macFullscreenBreaks = process.platform === 'darwin' && !showBreaksAsRegularWindows && settings.get('fullscreen')
+  const useKioskMode = macFullscreenBreaks && settings.get('useKioskMode')
+  const coverDisplay = macFullscreenBreaks && !settings.get('useKioskMode')
 
   for (let localDisplayId = 0; localDisplayId < displayManager.getDisplayCount(); localDisplayId++) {
     const isBlank = useContentScreen && localDisplayId !== contentDisplayId
@@ -1151,9 +1150,14 @@ function startLongBreak () {
       }
     }
 
-    const overlayFullscreen = isOverlayFullscreen(showBreaksAsRegularWindows)
-    if (overlayFullscreen) {
-      Object.assign(windowOptions, overlayFullscreenWindowOptions(displayManager.getDisplayBounds(localDisplayId)))
+    const displayBounds = displayManager.getDisplayBounds(localDisplayId)
+    if (coverDisplay) {
+      Object.assign(windowOptions, displayBounds, {
+        enableLargerThanScreen: true,
+        roundedCorners: false,
+        titleBarStyle: 'default',
+        titleBarOverlay: false
+      })
     } else if (settings.get('fullscreen') && process.platform !== 'darwin') {
       windowOptions.width = displayManager.getDisplayWidth(localDisplayId)
       windowOptions.height = displayManager.getDisplayHeight(localDisplayId)
@@ -1165,8 +1169,8 @@ function startLongBreak () {
     }
 
     let longBreakWinLocal = new BrowserWindow(windowOptions)
-    if (overlayFullscreen) {
-      longBreakWinLocal.setBounds(overlayFullscreenBounds(windowOptions))
+    if (coverDisplay) {
+      longBreakWinLocal.setBounds(displayBounds)
     } else {
       // seems to help with multiple-displays problems
       longBreakWinLocal.setSize(windowOptions.width, windowOptions.height)
@@ -1193,9 +1197,7 @@ function startLongBreak () {
         } else {
           longBreakWinLocal.setMinimizable(false)
           longBreakWinLocal.setClosable(false)
-          if (!overlayFullscreen) {
-            longBreakWinLocal.setKiosk(settings.get('fullscreen'))
-          }
+          longBreakWinLocal.setKiosk(useKioskMode)
         }
       }
       if (localDisplayId === emitOnId) {
@@ -1214,7 +1216,7 @@ function startLongBreak () {
 
     longBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
-    if (!(process.platform === 'darwin' && !showBreaksAsRegularWindows && settings.get('fullscreen') && !overlayFullscreen)) {
+    if (!useKioskMode) {
       longBreakWinLocal.setVisibleOnAllWorkspaces(true)
     }
     longBreakWinLocal.setAlwaysOnTop(!showBreaksAsRegularWindows, 'pop-up-menu')

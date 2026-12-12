@@ -431,6 +431,8 @@ On macOS, full screen breaks use kiosk mode (native full screen), which moves br
 
 This is macOS only, and only applies when breaks are shown in Full screen and `showBreaksAsRegularWindows` is `false`. Setting `breakWindowWidth` and `breakWindowHeight` to `1` for breaks in a window is not the same: macOS keeps such a window below the menu bar.
 
+Without kiosk mode, the app that was active before the break stays active behind the break window, so keyboard input still reaches it during the break. In kiosk mode it doesn't.
+
 ### Show break countdown only on one screen
 
 By default, when breaks are shown on all screens (`allScreens: true`), the countdown and break idea are shown on every screen. If you'd rather keep the other screens blanked and show the countdown and idea on a single screen only, set `breakContentScreen` in the preferences file to one of:
