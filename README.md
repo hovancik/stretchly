@@ -1,4 +1,4 @@
-# Stretchly [![Awesome Humane Tech](https://raw.githubusercontent.com/humanetech-community/awesome-humane-tech/main/humane-tech-badge.svg?sanitize=true)](https://github.com/humanetech-community/awesome-humane-tech) [![Build Status](https://travis-ci.org/hovancik/stretchly.svg?branch=master)](https://travis-ci.org/hovancik/stretchly) [![JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/) [![codecov](https://codecov.io/gh/hovancik/stretchly/graph/badge.svg?token=eOjky4kr2j)](https://codecov.io/gh/hovancik/stretchly) [![Translation status](https://hosted.weblate.org/widgets/stretchly/-/stretchly/svg-badge.svg)](https://hosted.weblate.org/engage/stretchly/)
+# Stretchly [![Stretchly is listed in Delightful Humane Design](https://codeberg.org/delightful-commons/delightful-humane-design/raw/branch/main/humane-tech-badge.svg)](https://codeberg.org/delightful-commons/delightful-humane-design) [![Test status on trunk](https://img.shields.io/github/actions/workflow/status/hovancik/stretchly/tests.yml?branch=trunk&label=tests)](https://github.com/hovancik/stretchly/actions/workflows/tests.yml?query=branch%3Atrunk) [![JavaScript Standard Style](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](https://standardjs.com/) [![Code coverage on trunk](https://img.shields.io/codecov/c/github/hovancik/stretchly/trunk)](https://app.codecov.io/gh/hovancik/stretchly/tree/trunk) [![Project translation progress on Weblate](https://img.shields.io/weblate/progress/stretchly)](https://hosted.weblate.org/engage/stretchly/)
 
 <img src="stretchly_128x128.png" align="right" alt="Stretchly logo">
 
@@ -7,6 +7,8 @@
 *Stretchly* is a cross-platform [Electron](https://www.electronjs.org/) app that reminds you to take breaks when working on your computer.
 
 [![Become a Sponsor!](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=success)](https://github.com/sponsors/hovancik) [![Become a Patron!](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=Patreon&color=success)](https://www.patreon.com/hovancik)
+
+<img src="break-preview.png" width="100%" alt="Stretchly Mini break with the reminder “Close your eyes and relax.”">
 
 ## Table of contents
 
@@ -24,7 +26,7 @@
 - [Humans and Tools](#humans-and-tools)
 - [License](#license)
 
-## Install [![GitHub All Releases](https://img.shields.io/github/downloads/hovancik/stretchly/total)](https://github.com/hovancik/stretchly/releases) [![Packaging status](https://repology.org/badge/tiny-repos/stretchly.svg)](https://repology.org/project/stretchly/versions)
+## Install [![GitHub All Releases](https://img.shields.io/github/downloads/hovancik/stretchly/total)](https://github.com/hovancik/stretchly/releases) [![Repository families packaging Stretchly on Repology](https://img.shields.io/repology/repositories/stretchly?label=repository%20families)](https://repology.org/project/stretchly/versions)
 
 Visit the [official Stretchly releases](https://github.com/hovancik/stretchly/releases) to download Stretchly for macOS, Windows or Linux. Choose an installation package or a portable version for your system. For supported OS versions, see [Electron's platform support](https://github.com/electron/electron/blob/main/README.md#platform-support).
 
@@ -132,35 +134,41 @@ You can create a custom Stretchly installer by running `npm run pack` or `npm ru
 
 When you run *Stretchly* for the first time, you are presented with a Welcome window that allows you to change the language, review the preferences, view the online tutorial or simply continue with the default preferences.
 
-<img src="welcome.png" height="340">
+<img src="welcome.png" width="900" alt="Welcome window with English selected in the language list">
 
-*Stretchly* itself lives in your tray, only displaying a reminder window from time to time, which contains an idea for a break.
+*Stretchly* runs in the background, displaying a reminder window from time to time with an idea for a break.
 
-<img src="minibreak.png" height="340">
+<img src="minibreak.png" width="960" alt="Mini break with a countdown and the reminder “Stand from your chair and stretch.”">
 
 By default, there is a 20 second Mini break every 10 minutes and a 5 minute Long break every 30 minutes (after 2 Mini breaks).
 
-<img src="longbreak.png" height="340">
+<img src="longbreak.png" width="960" alt="Coffee break reminder suggesting a five-minute walk">
 
 You'll be notified 10 seconds before a Mini break (and 30 seconds before a Long break) so that you can prepare to pause your work.
 
-<img src="notification.png" height="90">
+<img src="notification.png" width="420" alt="Stretchly notification reading “Mini break in 10 seconds”">
 
-When a break starts, you can postpone it once for 2 minutes (Mini breaks) or 5 minutes (Long breaks). Then, after a specific time interval passes, you can skip the break. Both actions are available by clicking on the link at the bottom of window or by using the `Ctrl/Cmd + X` keyboard shortcut.
+When a break starts, you can postpone it once for 2 minutes (Mini breaks) or 5 minutes (Long breaks). Then, after a specific time interval passes, you can skip the break. Both actions are available by clicking on the link at the bottom of the window or by using the `Ctrl/Cmd + X` keyboard shortcut.
 
-<img src="skip.png" height="340">
+<img src="skip.png" width="960" alt="Mini break with the option “Skip this break” below the countdown">
 
-Clicking the *Stretchly* icon in your tray area will display the current status of breaks, provide menu items with extra functionality, and link to the Preferences.
+Where supported, hover over the *Stretchly* icon in your system tray or menu bar to see when your next breaks are due.
 
-<img src="tray.png" height="140">
+<img src="tray-tooltip.png" width="400" alt="Next Mini break in about 1 minute and next Long break after 1 Mini break">
+
+Clicking the *Stretchly* icon in your system tray or menu bar will display the current status of breaks, provide menu items with extra functionality, and link to the Preferences.
+
+Choose **Pause breaks** from the tray or menu bar to pause breaks for a set time, until morning or indefinitely.
+
+<img src="tray.png" width="346" alt="Stretchly menu with upcoming breaks, Skip to the next, Pause breaks, Reset breaks and Preferences"> <img src="pause-breaks.png" width="416" alt="Pause breaks menu with timed options, Until morning and Indefinitely">
 
 *Stretchly* is monitoring your idle time, so when you are idle for 5 minutes, breaks will be paused until you return.
 
-*Stretchly* is also monitoring Do Not Disturb mode, so breaks are paused when DnD mode is On.
+*Stretchly* also monitors Do Not Disturb (Focus or Focus assist on some systems), so breaks are paused when it is on.
 
 *Stretchly* follows the theme of your system and is also available in dark mode.
 
-<img src="dark.png" height="340">
+<img src="dark.png" width="720" alt="The Love Stretchly tab in dark mode with a Support Stretchly button">
 
 ### Interact with stretchly from command line
 
@@ -172,21 +180,31 @@ Type `stretchly help` to get a list of all commands and options available as wel
 
 ## Preferences
 
-Most of the preferences can be customized by clicking on the "Preferences" item in the tray menu. (On Windows, to open Preferences, you can also double-click on the tray icon.)
+Most of the preferences can be customized by clicking on the "Preferences" item in the tray or menu bar. (Where supported, you can also double-click the *Stretchly* icon.)
 
-<img src="preferences.png" height="340">
+You can also select **Restore defaults** on the **Settings** tab to return to the default preferences.
 
-Preferences are divided into multiple categories and you are encouraged to take some time to make *Stretchly* your own by customizing them.
+<img src="preferences.png" width="720" alt="Settings tab with windowed breaks, exercise tips and idle detection enabled">
 
-You can also Restore the defaults to return to the default preferences state.
+Preferences are divided into multiple categories and you are encouraged to take some time to make *Stretchly* your own by customizing them. For example, on the **Schedule** tab you can change how often you take breaks and how long they last.
+
+<img src="schedule.png" width="720" alt="Schedule showing 20-second Mini breaks every 10 minutes and 5-minute Long breaks every 30 minutes">
+
+On the **Theme** tab, you can choose a break color, sound and icon for the tray or menu bar.
+
+<img src="theme.png" width="720" alt="Theme tab with Green clouds selected, sound options and settings for the tray or menu bar icon">
 
 ### Advanced Preferences
 
-Open **Advanced Preferences** from the tray menu to edit additional settings. For more options, see [Configuration file](#configuration-file).
+Open **Advanced Preferences** from the tray or menu bar to edit additional settings. For more options, see [Configuration file](#configuration-file).
+
+<img src="advanced-preferences.png" width="840" alt="Advanced Preferences showing notification timing and postponement limits for Mini and Long breaks">
 
 ### Sync Preferences
 
-Open **Sync Preferences** from the tray menu and sign in with GitHub or Patreon to sync your preferences.
+Open **Sync Preferences** from the tray or menu bar and sign in with GitHub or Patreon to sync your preferences. You can compare your preferences with a saved backup before restoring it.
+
+<img src="sync-preferences.png" width="900" alt="Sync Preferences showing different Mini break colors on this device and in the saved backup">
 
 ## Configuration file
 
@@ -200,7 +218,7 @@ To make sure that all works as expected, it's always good idea to check that for
 
 After you make changes to preferences files, some of the values being shown in Preferences or elsewhere might show incorrect value, as the UI is expecting specific values and is not handling cases where user makes manual changes to preferences file.
 
-Some extra preferences can be edited in [Advanced Preferences](#advanced-preferences), available from the tray menu. These preferences are marked with an [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#advanced-preferences) badge.
+Some extra preferences can be edited in [Advanced Preferences](#advanced-preferences), available from the tray or menu bar. These preferences are marked with an [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#advanced-preferences) badge.
 
 Preferences marked with ![Not Reliable](https://img.shields.io/badge/Not_Reliable-β-yellow) might not work correctly and might break *Stretchly*. Use at own risk.
 
@@ -231,9 +249,9 @@ Here are the preferences editable in Preferences. If values in Preferences do no
 - `allScreens` - show breaks on all screens
 - `language` - language
 - `useMonochromeTrayIcon` - use monochrome icon
-- `trayIconStyle` - icon style for menubar: default, time to break, or progress to break
+- `trayIconStyle` - icon style for the tray or menu bar: default, time to break, or progress to break
 - `silentNotifications` - enable sounds
-- `monitorDnd` - monitor DND mode
+- `monitorDnd` - monitor Do Not Disturb mode
 - `checkNewVersion` - check for new versions
 
 ### Editing break ideas
@@ -390,7 +408,7 @@ If you'd like to disable the shortcut, set value to empty string `""`. That's th
 ### Appearance [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#advanced-preferences)
 In the preferences file, change `themeSource: 'system'` to either `'light'` or `'dark'` to always use the specified theme.
 
-In the preferences file, change `trayIconThemeSource: 'system'` to either `'light'` or `'dark'` to force the tray icon's light or dark variant instead of following the system theme. On Windows, `'system'` follows the Windows mode used by the taskbar. On macOS and Linux, it follows the same light/dark theme as the rest of Stretchly (the OS theme, or whatever `themeSource` is set to). On macOS this affects colour icons only; monochrome icons are tinted by the system.
+In the preferences file, change `trayIconThemeSource: 'system'` to either `'light'` or `'dark'` to force the light or dark variant of the tray or menu bar icon instead of following the system theme. On Windows, `'system'` follows the Windows mode used by the taskbar. On macOS and Linux, it follows the same light/dark theme as the rest of Stretchly (the OS theme, or whatever `themeSource` is set to). On macOS this affects colour icons only; monochrome icons are tinted by the system.
 
 ### Break window color
 In the preferences file, set `miniBreakColor` or `longBreakColor` to a six-digit hex color, such as `#123456`. Custom colors use the existing default text styling; text contrast is not selected automatically.
@@ -537,13 +555,13 @@ To change how the time is shown, set `currentTimeInBreaksFormat` to a [Luxon for
 ### Break Health Mode
 Inspired by the screen-edge vignette used in video games to indicate low health, this mode adds a visual indicator around the edges of your break screen. The effect starts subtle and grows more intense each time you skip or postpone a break, and fades back down when you let breaks complete naturally. To enable it, set `breakHealthMode` to `true`.
 
-### Hide menubar/tray icon [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#advanced-preferences)
-To hide Stretchly icon in menubar/tray, set the value of `showTrayIcon` from `true` to `false`.
+### Hide the tray or menu bar icon [![Advanced Preferences](https://img.shields.io/badge/Advanced_Preferences-✔-success)](#advanced-preferences)
+To hide the *Stretchly* icon in the tray or menu bar, set the value of `showTrayIcon` from `true` to `false`.
 
 Note that this will disable graphical way of opening Stretchly Preferences. To access Preferences, you will have to use command line options (ie: `stretchly preferences` on Linux).
 
-### Show tray menu in Strict Mode
-If you want to show tray menu even while in Strict mode, set `showTrayMenuInStrictMode` to `true`.
+### Tray or menu bar access in Strict mode
+If you want to open the *Stretchly* menu from the tray or menu bar even in Strict mode, set `showTrayMenuInStrictMode` to `true`.
 
 ### Show custom message in Preferences
 If you want to show custom message in Preferences, set `customPreferencesMessage` to string of your liking.
@@ -566,7 +584,7 @@ If you want to hide Strict Mode preferences section from the Preferences window,
 This might be useful for corporate installations.
 
 ### Hide Sync Preferences
-To hide Sync Preferences from the tray menu, set `hideSyncPreferences` to `true`.
+To hide Sync Preferences from the tray or menu bar, set `hideSyncPreferences` to `true`.
 
 This might be useful for corporate installations.
 
@@ -664,11 +682,11 @@ Format as following:
 ### Translations
 
 You can help to translate Stretchly on [Weblate](https://hosted.weblate.org/engage/stretchly). Consider joining with your Github account to be correctly credited.
-[![Translation status](https://hosted.weblate.org/widgets/stretchly/-/stretchly/horizontal-auto.svg)](https://hosted.weblate.org/engage/stretchly/)
+[![Translation status](https://hosted.weblate.org/widget/stretchly/stretchly/horizontal-auto.svg)](https://hosted.weblate.org/engage/stretchly/)
 
 
 ## Known issues
-- On KDE Wayland, global shortcuts can appear configured but fail to work; see [electron/electron#42573](https://github.com/electron/electron/issues/42573). Use the tray menu and break controls, or quit Stretchly and restart with `stretchly --ozone-platform=x11`.
+- On some Wayland setups, global shortcuts can appear configured but fail to work. See [electron/electron#42573](https://github.com/electron/electron/issues/42573). Use the *Stretchly* icon in the tray or menu bar and the break controls, or quit Stretchly and restart with `stretchly --ozone-platform=x11`.
 - Autostart is disabled in the Microsoft Store version of Stretchly. To use autostart, follow the [Windows setup instructions](#windows) to install Stretchly from GitHub Releases, or create a shortcut to Stretchly from `shell:AppsFolder` (Win+R) and move it to the `shell:startup` folder (Win+R).
 - The Snap build may fail to start on native Wayland. Start it with the X11 backend (`stretchly --ozone-platform=x11`) as a workaround. See [#1693](https://github.com/hovancik/stretchly/issues/1693).
 - Wayland multi-display window placement issue puts all break windows on one monitor; start with X11 backend (`stretchly --ozone-platform=x11`) if needed, or set [`forceX11OnWayland`](#use-x11-backend-on-wayland) to make Stretchly do it automatically. See [electron/electron#48749](https://github.com/electron/electron/issues/48749).
