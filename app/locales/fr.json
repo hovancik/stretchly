@@ -85,7 +85,11 @@
       "colour": "Couleur",
       "monochrome": "Monochrome",
       "snowWhite": "Blanche Neige",
-      "reverie": "Rêverie"
+      "reverie": "Rêverie",
+      "trayIconStyleTime": "Temps restant avant la pause",
+      "silence": "Silence",
+      "trayIconStyleLabel": "Style :",
+      "trayIconStyleDefault": "défaut"
     },
     "about": {
       "tagline": "Application de rappel de pauses",

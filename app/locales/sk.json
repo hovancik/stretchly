@@ -44,7 +44,7 @@
       "fullscreen": "Celá obrazovka",
       "showIdeas": "Zobraziť tipy na cvičenie počas prestávok",
       "allScreens": "Zobraziť prestávky na všetkých monitoroch",
-      "monitorIdleTime": "Sledovať čas neaktivity (prestávky sa počas neaktivity pozastavia).",
+      "monitorIdleTime": "Sledovať čas neaktivity (prestávky sa počas neaktivity pozastavia)",
       "monitorDnd": "Zobraziť prestávky aj v režime Nerušiť",
       "language": "Vybrať jazyk:",
       "restoreDefaults": "Obnoviť pôvodné nastavenia"
@@ -66,7 +66,7 @@
       "strictModeInfo": "Prísny režim zabraňuje preskakovaniu prestávok a pomáha vám dodržiavať ich pravidelne.",
       "enableStrictMini": "Zapnúť Prísny režim pre Krátke prestávky",
       "enableStrictLong": "Zapnúť Prísny režim pre Dlhé prestávky",
-      "cantDisableBoth": "Aspoň jeden druh prestávok musí zostať zapnutý."
+      "cantDisableBoth": "Aspoň jeden druh prestávok musí zostať zapnutý"
     },
     "theme": {
       "appearance": "Vzhľad:",
@@ -162,13 +162,16 @@
     "showBreaksAsRegularWindowsInfo": "Po zapnutí sa okná prestávok budú správať ako bežné okná: budú môcť získať zameranie, nebudú Stále navrchu a zobrazia sa aj na paneli úloh.",
     "cursor": "Podľa polohy kurzora",
     "primary": "Hlavný monitor",
-    "showOnMonitor": "Zobraziť prestávky na monitore:",
+    "showOnMonitor": "Zobraziť prestávky na monitore",
     "screenInfo": "Ak je zobrazenie prestávok na všetkých monitoroch vypnuté, môžete si vybrať, na ktorom monitore sa majú zobrazovať.",
     "screen": "Monitor pre prestávky:",
     "showCurrentTimeInBreaks": "Zobraziť aktuálny miestny čas v okne prestávky",
     "currentTimeInBreaks": "Aktuálny čas",
     "showTrayIcon": "Ikona v systémovej lište",
-    "toShowTrayIcon": "Zobraziť ikonu Stretchly v systémovej lište"
+    "toShowTrayIcon": "Zobraziť ikonu Stretchly v systémovej lište",
+    "useKioskModeTitle": "Režim kiosku:",
+    "useKioskModeInfo": "Iba pre macOS. Po zapnutí sa prestávky na celej obrazovke otvoria vo vlastnom priestore so systémovou animáciou. Po vypnutí prekryjú celú obrazovku v aktuálnom priestore bez animácie.",
+    "useKioskMode": "Použiť režim kiosku pre prestávky na celej obrazovke"
   },
   "utils": {
     "remaining": "{{count}} do konca",
