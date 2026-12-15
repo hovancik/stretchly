@@ -167,7 +167,10 @@
     "showCurrentTimeInBreaks": "Visa aktuell lokal tid i pausfönster",
     "showBreaksAsRegularWindowsInfo": "När detta är aktiverat kan pausfönstren få fokus, de ligger inte längre alltid överst och visas även i aktivitetsfältet.",
     "showTrayIcon": "Visa ikonen i systemfältet eller menyraden",
-    "toShowTrayIcon": "Visa Stretchly-ikonen i systemfältet eller menyraden"
+    "toShowTrayIcon": "Visa Stretchly-ikonen i systemfältet eller menyraden",
+    "useKioskModeTitle": "Kioskläge:",
+    "useKioskModeInfo": "macOS endast. När funktionen är aktiverad öppnas helskärmslägen i ett eget utrymme (Utrymme) med systemets animering. När den är inaktiverad täcker de skärmen i det aktuella utrymmet, utan animering.",
+    "useKioskMode": "Använd kioskläge för pauser i helskärmsläge"
   },
   "utils": {
     "none_one": "{{count}}",

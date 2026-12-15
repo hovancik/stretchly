@@ -11,11 +11,72 @@
     "toolTipHeader": "স্ট্রেচলি - বিরতির সময় মনে করানোর অ্যাপ",
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) সেকেন্ডের মধ্যে ছোটো বিরতি",
     "toMiniBreak": "ছোটো বিরতি",
-    "indefinitely": "অনির্দিষ্ট কালের জন্যে"
+    "indefinitely": "অনির্দিষ্ট কালের জন্যে",
+    "quitStretchly": "Stretchly বন্ধ করুন",
+    "resetBreaks": "বিরতি রিসেট করুন",
+    "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন",
+    "warning": "এটি অ্যাপের ডিফল্ট সেটিংস পুনরুদ্ধার করবে এবং আপনার সব সেটিংস মুছে যাবে।",
+    "continue": "চালিয়ে যান",
+    "cancel": "বাতিল করুন",
+    "preferences": "পছন্দসমূহ",
+    "advancedPreferences": "উন্নত পছন্দসমূহ",
+    "syncPreferences": "পছন্দসমূহ সিঙ্ক করুন"
   },
   "preferences": {
     "heart": {
       "supportStretchly": "Stretchly-কে সমর্থন করুন"
+    },
+    "nav": {
+      "settings": "সেটিংস",
+      "schedule": "সময়সূচি",
+      "theme": "থিম",
+      "about": "সম্পর্কে"
+    },
+    "schedule": {
+      "showNotificationBeforeMiniBreak": "সংক্ষিপ্ত বিরতি শুরুর আগে নোটিফিকেশন দেখানো হবে",
+      "miniBreaks": "সংক্ষিপ্ত বিরতি:",
+      "miniBreaksInfo": "সংক্ষিপ্ত ব্রেক হলো নিয়মিত নেওয়া অল্প সময়ের বিরতি, যা আপনাকে শরীর টানটান করার ও বিশ্রাম নেওয়ার সুযোগ দেয়।",
+      "enableMiniBreaks": "সংক্ষিপ্ত বিরতি চালু করুন",
+      "breakFor": "বিরতির সময়:",
+      "every": "প্রতি:",
+      "enablePostponeMini": "সংক্ষিপ্ত বিরতি স্থগিত করা যাবে",
+      "longBreaks": "দীর্ঘ বিরতি:",
+      "longBreaksInfo": "দীর্ঘ বিরতি কম নিয়মিত নেওয়া হয়, তবে এর স্থায়িত্ব বেশি হয়, যা আপনাকে কাজ থেকে লম্বা সময়ের জন্য বিরতি নেওয়ার সুযোগ দেয়।",
+      "enableLongBreaks": "দীর্ঘ বিরতি চালু করুন",
+      "showNotificationBeforeLongBreak": "দীর্ঘ বিরতি শুরুর আগে নোটিফিকেশন দেখানো হবে",
+      "enablePostponeLong": "দীর্ঘ বিরতি স্থগিত করা যাবে",
+      "strictMode": "কঠোর মোড:",
+      "strictModeInfo": "কঠোর মোড চালু থাকলে আপনি সংক্ষিপ্ত বিরতি বা দীর্ঘ বিরতি—কোনোটিই এড়িয়ে যেতে পারবেন না। মূলত আপনার কাজের শৃঙ্খলা ধরে রাখতেই এটি তৈরি করা হয়েছে।",
+      "enableStrictMini": "সংক্ষিপ্ত বিরতির ক্ষেত্রে কঠোর মোড চালু করুন",
+      "enableStrictLong": "দীর্ঘ বিরতির ক্ষেত্রে কঠোর মোড চালু করুন",
+      "cantDisableBoth": "উভয় ধরণের বিরতি একসঙ্গে নিষ্ক্রিয় রাখা যাবে না"
+    },
+    "title": "Stretchly পছন্দসমূহ",
+    "settings": {
+      "openAtLogin": "লগ ইন করার সময় স্বয়ংক্রিয়ভাবে Stretchly চালু করুন",
+      "window": "উইন্ডো হিসেবে",
+      "fullscreen": "পুরো স্ক্রিন জুড়ে",
+      "showBreaksIn": "বিরতিগুলো দেখাবে:",
+      "showIdeas": "বিরতির সময় ব্যায়ামের টিপস দেখান",
+      "allScreens": "সব মনিটরে বিরতি দেখান",
+      "monitorDnd": "দু নট ডিসটার্ব মোড চালু থাকলেও বিরতি দেখান",
+      "language": "ভাষা বাছুন:",
+      "restoreDefaults": "ডিফল্ট সেটিংস পুনরুদ্ধার করুন"
+    },
+    "theme": {
+      "appearance": "চেহারা:"
     }
+  },
+  "break": {
+    "postpone": "বিরতি স্থগিত করুন",
+    "title": "এবার একটু বিরতি নিন!",
+    "skip": "বিরতি এড়িয়ে যান",
+    "finish": "বিরতি শেষ করুন"
+  },
+  "advancedPreferences": {
+    "title": "উন্নত পছন্দসমূহ",
+    "beforeLongBreak": "দীর্ঘ বিরতি:",
+    "beforeMiniBreak": "সংক্ষিপ্ত বিরতি:",
+    "miniBreaks": "সংক্ষিপ্ত বিরতি:"
   }
 }
