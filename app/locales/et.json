@@ -294,7 +294,10 @@
     "opacityTheme": "Väljanägemise läbipaistvus:",
     "miniBreaks": "Lühikesed pausid:",
     "currentTimeInBreaks": "Praegune aeg",
-    "notifications": "Pauside teavitused:"
+    "notifications": "Pauside teavitused:",
+    "useKioskModeTitle": "Kioskirežiim:",
+    "useKioskModeInfo": "Vaid macOS-i puhul. Kui see on sisse lülitatud, avaneb täisekraanivaade omaette töökeskkonnas koos süsteemi animatsiooniga. Kui see on välja lülitatud, katab see ekraani praeguses töökeskkonnas ilma animatsioonita.",
+    "useKioskMode": "Kasuta kioskirežiimi täisekraanivaate kuvamiseks puhkepausi ajal"
   },
   "longBreakIdeas": {
     "abf": {
