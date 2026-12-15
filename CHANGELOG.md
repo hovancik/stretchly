@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - `useKioskMode` advanced preference (macOS) to show full screen breaks in a window covering the screen instead of kiosk mode, without the Space animation
 
 ### Fixed
+- invisible break window that blocks clicks after a full screen break on macOS is ended very soon after it shows
 - detect Do Not Disturb on macOS 27 and later using active Focus assertions, with Full Disk Access guidance when access is denied
 - open preferences windows now show restored values immediately
 - fix styling when using different Mini and Long break colors

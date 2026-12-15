@@ -32,6 +32,7 @@ import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
+import { trackFullScreenTransition, destroyWhenSettled } from './utils/fullScreenTransition.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -663,14 +664,14 @@ function closeWindows (windowArray) {
       continue
     }
 
-    window.hide()
     if (windowArray[0] === window) {
       ipcMain.removeHandler('send-long-break-data')
       ipcMain.removeHandler('send-mini-break-data')
     }
 
-    // Use destroy() for immediate, guaranteed cleanup on all platforms
-    window.destroy()
+    if (destroyWhenSettled(window)) {
+      log.info('Stretchly: closing break window after its fullscreen transition ends')
+    }
   }
   return null
 }
@@ -1007,10 +1008,16 @@ function startMiniBreak () {
       log.info(`Stretchly: showing window ${localDisplayId + 1} of ${displayManager.getDisplayCount()}`)
       if (process.platform === 'darwin') {
         if (showBreaksAsRegularWindows) {
+          if (settings.get('fullscreen')) {
+            trackFullScreenTransition(miniBreakWinLocal)
+          }
           miniBreakWinLocal.setFullScreen(settings.get('fullscreen'))
         } else {
           miniBreakWinLocal.setMinimizable(false)
           miniBreakWinLocal.setClosable(false)
+          if (useKioskMode) {
+            trackFullScreenTransition(miniBreakWinLocal)
+          }
           miniBreakWinLocal.setKiosk(useKioskMode)
         }
       }
@@ -1193,10 +1200,16 @@ function startLongBreak () {
       log.info(`Stretchly: showing window ${localDisplayId + 1} of ${displayManager.getDisplayCount()}`)
       if (process.platform === 'darwin') {
         if (showBreaksAsRegularWindows) {
+          if (settings.get('fullscreen')) {
+            trackFullScreenTransition(longBreakWinLocal)
+          }
           longBreakWinLocal.setFullScreen(settings.get('fullscreen'))
         } else {
           longBreakWinLocal.setMinimizable(false)
           longBreakWinLocal.setClosable(false)
+          if (useKioskMode) {
+            trackFullScreenTransition(longBreakWinLocal)
+          }
           longBreakWinLocal.setKiosk(useKioskMode)
         }
       }
