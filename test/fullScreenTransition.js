@@ -3,19 +3,28 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   trackFullScreenTransition,
   isTransitioningToFullScreen,
-  destroyWhenSettled
+  destroyWhenSettled,
+  loadBreakWindow,
+  deferQuit
 } from '../app/utils/fullScreenTransition.js'
 
-function fakeWindow ({ kiosk = true } = {}) {
+function fakeWindow ({ kiosk = true, focused = false } = {}) {
   const win = new EventEmitter()
   let destroyed = false
   win.hide = vi.fn()
-  win.destroy = vi.fn(() => { destroyed = true })
+  win.destroy = vi.fn(() => {
+    destroyed = true
+    win.emit('closed')
+  })
+  win.loadURL = vi.fn()
+  win.setFocusable = vi.fn()
+  win.isFocused = () => focused
+  win.blur = vi.fn()
   win.isDestroyed = () => destroyed
   win.setOpacity = vi.fn()
   win.setIgnoreMouseEvents = vi.fn()
   win.isKiosk = () => kiosk
-  win.setKiosk = vi.fn()
+  win.setKiosk = vi.fn(value => { kiosk = value })
   win.setFullScreen = vi.fn()
   return win
 }
@@ -26,6 +35,7 @@ describe('fullScreenTransition', () => {
   })
 
   afterEach(() => {
+    vi.runAllTimers()
     vi.useRealTimers()
   })
 
@@ -63,6 +73,7 @@ describe('fullScreenTransition', () => {
       expect(destroyWhenSettled(win)).toBe(true)
       expect(win.setOpacity).toHaveBeenCalledWith(0)
       expect(win.setIgnoreMouseEvents).toHaveBeenCalledWith(true)
+      expect(win.blur).not.toHaveBeenCalled()
       expect(win.destroy).not.toHaveBeenCalled()
       expect(win.setKiosk).not.toHaveBeenCalled()
     })
@@ -130,15 +141,85 @@ describe('fullScreenTransition', () => {
       expect(win.destroy).toHaveBeenCalledTimes(1)
     })
 
-    it('destroys the window once when it is closed twice', () => {
+    it('requests only one exit across repeated closes before and after entry', () => {
       const win = fakeWindow()
       trackFullScreenTransition(win)
       destroyWhenSettled(win)
       destroyWhenSettled(win)
       win.emit('enter-full-screen')
+      expect(win.setKiosk).toHaveBeenCalledTimes(1)
+      expect(win.setFullScreen).not.toHaveBeenCalled()
+      expect(destroyWhenSettled(win)).toBe(true)
+      expect(win.destroy).not.toHaveBeenCalled()
       win.emit('leave-full-screen')
       vi.runAllTimers()
       expect(win.destroy).toHaveBeenCalledTimes(1)
+    })
+
+    it('releases keyboard focus on a regular window', () => {
+      const win = fakeWindow({ kiosk: false, focused: true })
+      trackFullScreenTransition(win)
+      destroyWhenSettled(win)
+      expect(win.setFocusable).toHaveBeenCalledWith(false)
+      expect(win.blur).toHaveBeenCalledOnce()
+    })
+
+    it('stops waiting when another caller destroys the window during exit', () => {
+      const win = fakeWindow()
+      trackFullScreenTransition(win)
+      destroyWhenSettled(win)
+      win.emit('enter-full-screen')
+      win.destroy()
+      expect(win.listenerCount('leave-full-screen')).toBe(0)
+      expect(deferQuit({}, {})).toBe(false)
+      vi.runAllTimers()
+      expect(win.destroy).toHaveBeenCalledOnce()
+    })
+
+    it('retries quit once after all windows close and cancels pending loads', () => {
+      const app = { quit: vi.fn() }
+      const event = { preventDefault: vi.fn() }
+      const first = fakeWindow()
+      const second = fakeWindow()
+      const next = fakeWindow()
+      for (const win of [first, second]) {
+        trackFullScreenTransition(win)
+        destroyWhenSettled(win)
+      }
+      loadBreakWindow(next, 'mini')
+      expect(deferQuit(event, app)).toBe(true)
+      first.emit('enter-full-screen')
+      first.emit('leave-full-screen')
+      expect(deferQuit(event, app)).toBe(true)
+      expect(event.preventDefault).toHaveBeenCalledTimes(2)
+      vi.advanceTimersByTime(2999)
+      expect(second.destroy).not.toHaveBeenCalled()
+      expect(app.quit).not.toHaveBeenCalled()
+      vi.advanceTimersByTime(1)
+      expect(second.destroy).toHaveBeenCalledOnce()
+      vi.runAllTimers()
+      expect(app.quit).toHaveBeenCalledOnce()
+      expect(next.loadURL).not.toHaveBeenCalled()
+      expect(deferQuit(event, app)).toBe(false)
+    })
+
+    it('loads only surviving windows after the last deferred close', () => {
+      const old = fakeWindow()
+      const cancelled = fakeWindow()
+      const next = fakeWindow()
+      loadBreakWindow(old, 'mini')
+      expect(old.loadURL).toHaveBeenCalledWith('mini')
+      trackFullScreenTransition(old)
+      destroyWhenSettled(old)
+      loadBreakWindow(cancelled, 'mini')
+      cancelled.destroy()
+      loadBreakWindow(next, 'long')
+      old.emit('enter-full-screen')
+      expect(next.loadURL).not.toHaveBeenCalled()
+      old.emit('leave-full-screen')
+      vi.runAllTimers()
+      expect(cancelled.loadURL).not.toHaveBeenCalled()
+      expect(next.loadURL).toHaveBeenCalledWith('long')
     })
   })
 })

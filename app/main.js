@@ -32,7 +32,7 @@ import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
-import { trackFullScreenTransition, destroyWhenSettled } from './utils/fullScreenTransition.js'
+import { trackFullScreenTransition, destroyWhenSettled, loadBreakWindow, deferQuit } from './utils/fullScreenTransition.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -263,6 +263,7 @@ app.on('before-quit', (event) => {
     log.info('Stretchly: preventing app closure (in break with strict mode)')
     event.preventDefault()
   } else {
+    if (deferQuit(event, app)) return
     globalShortcut.unregisterAll()
     // Clean up D-Bus connections
     if (autostartManager) {
@@ -1034,7 +1035,7 @@ function startMiniBreak () {
     }
     ipcMain.on('mini-break-loaded', onMiniBreakLoaded)
 
-    miniBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
+    loadBreakWindow(miniBreakWinLocal, isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
     if (!useKioskMode) {
       miniBreakWinLocal.setVisibleOnAllWorkspaces(true)
@@ -1227,7 +1228,7 @@ function startLongBreak () {
     }
     ipcMain.on('long-break-loaded', onLongBreakLoaded)
 
-    longBreakWinLocal.loadURL(isBlank ? modalPath + '?blank=1' : modalPath)
+    loadBreakWindow(longBreakWinLocal, isBlank ? modalPath + '?blank=1' : modalPath)
     // kiosk fullscreen owns its own Space; CanJoinAllSpaces would eject it (menu bar returns)
     if (!useKioskMode) {
       longBreakWinLocal.setVisibleOnAllWorkspaces(true)
