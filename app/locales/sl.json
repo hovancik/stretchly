@@ -131,7 +131,10 @@
     "currentTimeInBreaks": "Trenutni čas",
     "showCurrentTimeInBreaks": "Prikaži trenutni lokalni čas v oknu premora",
     "showTrayIcon": "Pokaži ikono v opravilni vrstici",
-    "toShowTrayIcon": "Pokaži Stretchly ikono v opravilni vrstici"
+    "toShowTrayIcon": "Pokaži Stretchly ikono v opravilni vrstici",
+    "useKioskModeTitle": "Način kiosk:",
+    "useKioskModeInfo": "Samo za macOS. Če je možnost omogočena, se celozaslonski odmori odprejo v lastnem delovnem prostoru s sistemsko animacijo. Če je onemogočena, prekrijejo zaslon v trenutnem delovnem prostoru brez animacije.",
+    "useKioskMode": "Uporabi način kiosk za celozaslonske odmore"
   },
   "preferences": {
     "heart": {
