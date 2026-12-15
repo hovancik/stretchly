@@ -98,4 +98,4 @@ function destroyWhenSettled (win, timeout = SETTLE_TIMEOUT) {
   return true
 }
 
-export { trackFullScreenTransition, isTransitioningToFullScreen, destroyWhenSettled, loadBreakWindow, deferQuit }
+export { trackFullScreenTransition, destroyWhenSettled, loadBreakWindow, deferQuit }

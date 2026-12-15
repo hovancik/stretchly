@@ -2,7 +2,6 @@ import { EventEmitter } from 'node:events'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   trackFullScreenTransition,
-  isTransitioningToFullScreen,
   destroyWhenSettled,
   loadBreakWindow,
   deferQuit
@@ -52,18 +51,26 @@ describe('fullScreenTransition', () => {
     const win = fakeWindow()
     trackFullScreenTransition(win)
     win.emit('enter-full-screen')
-    expect(isTransitioningToFullScreen(win)).toBe(false)
     expect(destroyWhenSettled(win)).toBe(false)
     expect(win.destroy).toHaveBeenCalledTimes(1)
     expect(win.setKiosk).not.toHaveBeenCalled()
   })
 
-  it('tracks each window separately', () => {
-    const tracked = fakeWindow()
-    const other = fakeWindow()
-    trackFullScreenTransition(tracked)
-    expect(isTransitioningToFullScreen(tracked)).toBe(true)
-    expect(isTransitioningToFullScreen(other)).toBe(false)
+  it('delays closing only the window still entering fullscreen', () => {
+    const entering = fakeWindow()
+    const settled = fakeWindow()
+    trackFullScreenTransition(entering)
+    trackFullScreenTransition(settled)
+    settled.emit('enter-full-screen')
+
+    destroyWhenSettled(settled)
+    destroyWhenSettled(entering)
+    expect(settled.destroy).toHaveBeenCalledOnce()
+    expect(entering.destroy).not.toHaveBeenCalled()
+
+    entering.emit('enter-full-screen')
+    entering.emit('leave-full-screen')
+    expect(entering.destroy).toHaveBeenCalledOnce()
   })
 
   describe('when the window is moving into fullscreen', () => {
@@ -111,7 +118,6 @@ describe('fullScreenTransition', () => {
       expect(win.destroy).not.toHaveBeenCalled()
       vi.advanceTimersByTime(1)
       expect(win.destroy).toHaveBeenCalledTimes(1)
-      expect(isTransitioningToFullScreen(win)).toBe(false)
       win.emit('enter-full-screen')
       expect(win.setKiosk).not.toHaveBeenCalled()
       expect(win.destroy).toHaveBeenCalledTimes(1)
@@ -170,9 +176,10 @@ describe('fullScreenTransition', () => {
       destroyWhenSettled(win)
       win.emit('enter-full-screen')
       win.destroy()
-      expect(win.listenerCount('leave-full-screen')).toBe(0)
       expect(deferQuit({}, {})).toBe(false)
+      win.emit('leave-full-screen')
       vi.runAllTimers()
+      expect(win.hide).not.toHaveBeenCalled()
       expect(win.destroy).toHaveBeenCalledOnce()
     })
 
