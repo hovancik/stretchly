@@ -202,7 +202,7 @@
       "restoreDefaults": "Ponastavi na privzeto",
       "language": "Izberite jezik:",
       "monitorDnd": "Prikaz premorov tudi v načinu Ne moti",
-      "monitorIdleTime": "Nadzoruj mirovanje sistema (premori so zaustavljeni, ko sistem miruje).",
+      "monitorIdleTime": "Nadzoruj mirovanje sistema (premori so zaustavljeni, ko sistem miruje)",
       "allScreens": "Prikaz premorov na vseh zaslonih",
       "showIdeas": "Prikaz vadbenih nasvetov med premori",
       "fullscreen": "Cel zaslon",
