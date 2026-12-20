@@ -44,7 +44,7 @@
       "fullscreen": "Helskärm",
       "showIdeas": "Visa pausidéer under pauser",
       "allScreens": "Visa pauser på alla skärmar",
-      "monitorIdleTime": "Övervaka systemets inaktivitetstid (nedräkningen pausas när systemet är inaktivt).",
+      "monitorIdleTime": "Övervaka systemets inaktivitetstid (nedräkningen pausas när systemet är inaktivt)",
       "monitorDnd": "Visa pauser även när Stör ej är aktiverat",
       "language": "Språk:",
       "restoreDefaults": "Återställ till standardvärden"

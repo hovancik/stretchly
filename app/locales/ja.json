@@ -51,7 +51,7 @@
     },
     "settings": {
       "window": "ウィンドウ",
-      "monitorIdleTime": "アイドル時間を監視する (システムがアイドル状態の場合には休憩は一時停止します)。",
+      "monitorIdleTime": "システムのアイドル時間を監視する (アイドル時に休憩を一時停止する)",
       "openAtLogin": "Stretchlyをログイン時に自動起動する",
       "showBreaksIn": "休憩画面の表示:",
       "fullscreen": "全画面",
@@ -162,7 +162,10 @@
     "currentTimeInBreaks": "現在時刻",
     "showCurrentTimeInBreaks": "現在のローカル時刻を休憩画面に表示する",
     "showTrayIcon": "トレイアイコンを表示する",
-    "toShowTrayIcon": "Stretchlyアイコンをトレイに表示する"
+    "toShowTrayIcon": "Stretchlyアイコンをトレイに表示する",
+    "useKioskModeTitle": "キオスクモード:",
+    "useKioskModeInfo": "macOSのみ。有効にすると、全画面の休憩画面がシステムのアニメーションとともに専用の操作スペースで開きます。無効にすると、アニメーションなしで現在の操作スペースの画面全体に表示されます。",
+    "useKioskMode": "休憩画面の全画面表示にキオスクモードを使用する"
   },
   "utils": {
     "none_other": "{{count}}",
