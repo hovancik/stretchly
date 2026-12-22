@@ -202,5 +202,9 @@ export default [
   {
     data: 'Sit on the edge of a chair or on the floor, and place the soles of your feet together, gently pressing down with your elbows to stretch your inner thighs.',
     enabled: true
+  },
+  {
+    data: 'Place your screen slightly below eye level. Looking a little downward keeps your eyes less open, so they dry out less.',
+    enabled: true
   }
 ]
