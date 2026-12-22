@@ -142,5 +142,9 @@ export default [
   {
     data: ['Overwhelmed?', 'Try the 5-4-3-2-1 Grounding Technique: Identify 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste.'],
     enabled: true
+  },
+  {
+    data: ['Dry eyes', 'To keep your eyes from drying out, close them for 3 seconds, squint slightly for 3 seconds, then blink slowly 3 times. Repeat 3 to 5 times.'],
+    enabled: true
   }
 ]
