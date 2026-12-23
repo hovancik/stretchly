@@ -89,7 +89,8 @@
       "silence": "Tystnad",
       "trayIconStyleLabel": "Stil:",
       "trayIconStyleDefault": "Standard",
-      "trayIconStyleTime": "Tid till paus"
+      "trayIconStyleTime": "Tid till paus",
+      "trayIconStyleProgress": "Förlopp till nästa paus"
     },
     "about": {
       "tagline": "Appen för pauspåminnelser",
@@ -363,6 +364,9 @@
     },
     "aby": {
       "text": "Sitt på stolens kant eller på golvet med fotsulorna mot varandra. Pressa försiktigt ned knäna med armbågarna för att sträcka insidan av låren."
+    },
+    "abz": {
+      "text": "Placera skärmen något under ögonhöjd. När du tittar en aning nedåt är ögonen inte lika vidöppna, vilket gör att de inte torkar ut lika lätt."
     }
   },
   "longBreakIdeas": {
@@ -509,6 +513,10 @@
     "abj": {
       "title": "Överväldigad?",
       "text": "Prova jordningsövningen 5–4–3–2–1: identifiera fem saker du ser, fyra du kan röra vid, tre du hör, två du känner lukten av och en du kan smaka."
+    },
+    "abk": {
+      "title": "Torra ögon",
+      "text": "För att förhindra att dina ögon torkar ut, slut dem i 3 sekunder, kisa lätt i 3 sekunder och blinka sedan långsamt 3 gånger. Upprepa 3 till 5 gånger."
     }
   }
 }
