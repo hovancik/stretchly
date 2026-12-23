@@ -378,6 +378,9 @@
     },
     "aby": {
       "text": "Sedi na rob stola ali na tla in postavi podplate skupaj. S komolci nežno pritisni navzdol, da raztegneš notranjo stran stegen."
+    },
+    "abz": {
+      "text": "Zaslon postavite nekoliko pod višino oči. Ko gledate rahlo navzdol, so oči manj odprte, zato se manj izsušijo."
     }
   },
   "longBreakIdeas": {
@@ -524,6 +527,10 @@
     "abj": {
       "title": "Preobremenjen/a?",
       "text": "Poskusite tehniko ozemljitve 5-4-3-2-1: določite 5 stvari, ki jih lahko vidite, 4 stvari, ki jih lahko dotaknete, 3 stvari, ki jih lahko slišite, 2 stvari, ki jih lahko vonjate, in 1 stvar, ki jo lahko okusite."
+    },
+    "abk": {
+      "title": "Suhe oči",
+      "text": "Da preprečite izsuševanje oči, jih za 3 sekunde zaprite, nato jih za 3 sekunde rahlo priprite in zatem 3-krat počasi pomežiknite. Vajo ponovite od 3- do 5-krat."
     }
   }
 }
