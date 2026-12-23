@@ -4,7 +4,7 @@ import { join } from 'path'
 import AppExclusionsManager from '../app/utils/appExclusionsManager'
 import Store from 'electron-store'
 import defaultSettings from '../app/utils/defaultSettings'
-import psList from 'ps-list'
+import processList from '../app/utils/processList'
 import { rm } from 'node:fs/promises'
 
 const timeout = process.env.CI ? 30000 : 10000
@@ -49,7 +49,7 @@ describe('appExclusionsManager', function () {
 
   it('app should take the first active rule', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [
           {
@@ -78,7 +78,7 @@ describe('appExclusionsManager', function () {
 
   it('app should be runnig when no rule is active', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [
           {
@@ -107,7 +107,7 @@ describe('appExclusionsManager', function () {
 
   it('app should be paused with some pause exception active', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [{
           rule: 'pause',
@@ -126,7 +126,7 @@ describe('appExclusionsManager', function () {
 
   it('app should be paused with some pause exception active after reinitialize', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [{
           rule: 'pause',
@@ -162,7 +162,7 @@ describe('appExclusionsManager', function () {
 
   it('app should not paused with some pause exception inactive', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [{
           rule: 'pause',
@@ -181,7 +181,7 @@ describe('appExclusionsManager', function () {
 
   it('app should not be paused with some resume exception active', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [{
           rule: 'resume',
@@ -216,7 +216,7 @@ describe('appExclusionsManager', function () {
 
   it('app should not be paused with some resume exception inactive', () =>
     new Promise((resolve) => {
-      psList().then((running) => {
+      processList().then((running) => {
         const runningCmd = running[0].name
         settings.set('appExclusions', [{
           rule: 'resume',

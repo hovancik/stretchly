@@ -1,6 +1,6 @@
 import EventEmitter from 'events'
 import log from 'electron-log/main.js'
-import psList from 'ps-list'
+import processList from './processList.js'
 
 class AppExclusionsManager extends EventEmitter {
   constructor (settings) {
@@ -46,7 +46,7 @@ class AppExclusionsManager extends EventEmitter {
   }
 
   async _runningAppExclusion () {
-    const runningCommands = await psList()
+    const runningCommands = await processList()
     const appExclusionCommands = this.appExclusion.commands
     let foundAppExclusion = false
     for (const appExclusionCommand of appExclusionCommands) {
