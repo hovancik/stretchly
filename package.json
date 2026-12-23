@@ -103,8 +103,20 @@
     },
     "win": {
       "target": [
-        "nsis",
-        "7z",
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "7z",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
         "appx",
         "portable"
       ],
@@ -118,6 +130,7 @@
     },
     "nsis": {
       "oneClick": false,
+      "buildUniversalInstaller": false,
       "allowToChangeInstallationDirectory": true
     },
     "nsisWeb": {

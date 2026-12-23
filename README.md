@@ -74,7 +74,7 @@ Not sure which chip your computer has? [Here's how to tell](https://support.appl
 
 ### Windows
 
-To download Stretchly for Windows, open the [Stretchly releases page](https://github.com/hovancik/stretchly/releases) and choose the `.exe` file whose name starts with `Stretchly-Setup-` in the latest release. Open the downloaded file to install Stretchly.
+To download Stretchly for Windows, open the [Stretchly releases page](https://github.com/hovancik/stretchly/releases) and choose the `.exe` file whose name starts with `Stretchly-Setup-` in the latest release. If your PC has an ARM processor, such as Snapdragon, choose the one ending in `-arm64.exe`. Open the downloaded file to install Stretchly.
 
 You can also install *Stretchly* with [Chocolatey](https://chocolatey.org) by running the following command from the command line or from PowerShell:
 ```powershell
@@ -779,6 +779,7 @@ You can help to translate Stretchly on [Weblate](https://hosted.weblate.org/enga
 - Ayush-kukrety, [@Ayush-kukrety](https://github.com/Ayush-kukrety)
 - lzh-xdu, [@lzh-xdu](https://github.com/lzh-xdu)
 - Ammad Tehseen Khan, [@MAmmaadTehseen](https://github.com/MAmmaadTehseen)
+- Kim Fung, [@kim-fung](https://github.com/kim-fung)
 
 Also see Github's list of [contributors](https://github.com/hovancik/stretchly/graphs/contributors).
 
