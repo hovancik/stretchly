@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+
+## [1.23.0] - 2026-12-24
 ### Added
 - `hideSyncPreferences` preference to hide Sync Preferences from the tray menu
 - `breakBackgroundImage` and `breakImageFolder` advanced preferences for random local background images in Mini and Long breaks, loaded at startup with logged fallback on failure
@@ -924,7 +926,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - resume/pause functionality for reminder
 - scripts for creating installers for OS X, Windows, Linux
 
-[Unreleased]: https://github.com/hovancik/stretchly/compare/v1.22.1...HEAD
+[Unreleased]: https://github.com/hovancik/stretchly/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/hovancik/stretchly/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/hovancik/stretchly/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/hovancik/stretchly/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/hovancik/stretchly/compare/v1.20.0...v1.21.0

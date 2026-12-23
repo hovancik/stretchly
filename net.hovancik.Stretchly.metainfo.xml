@@ -36,6 +36,47 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.23.0" date="2026-12-24">
+      <description>
+        <p>Added</p>
+        <ul>
+          <li><code>hideSyncPreferences</code> preference to hide Sync Preferences from the tray menu</li>
+          <li><code>breakBackgroundImage</code> and <code>breakImageFolder</code> advanced preferences for random local background images in Mini and Long breaks, loaded at startup with logged fallback on failure</li>
+          <li><code>pauseBreaksDurations</code> advanced preference to customize timed pause options and their shortcuts</li>
+          <li>CLI commands to postpone, skip and finish the current break</li>
+          <li>advanced preferences for custom break sounds</li>
+          <li><code>forceX11OnWayland</code> advanced preference to restart with the X11 backend on Wayland, so breaks show on all monitors</li>
+          <li><code>currentTimeInBreaksFormat</code> advanced preference to set the format of current time in breaks, e.g. to show date and weekday</li>
+          <li><code>currentTimeInBreaksFontSize</code> advanced preference to change the clock's font size in breaks</li>
+          <li>CLI command and shortcut to start the last break again</li>
+          <li><code>useKioskMode</code> advanced preference (macOS) to show full screen breaks in a window covering the screen instead of kiosk mode, without the Space animation</li>
+          <li>new Mini and Long break ideas to help avoid dry eyes</li>
+        </ul>
+        <p>Changed</p>
+        <ul>
+          <li>Advanced Preferences and Sync Preferences are available from the tray menu</li>
+          <li>renamed Contributor Preferences to Advanced Preferences</li>
+          <li>renamed break preferences to use <code>miniBreak</code> and <code>longBreak</code>, and end-sound preferences to <code>miniBreakEndSound</code> and <code>longBreakEndSound</code>; existing settings migrate automatically</li>
+          <li>tray menu shows configured shortcuts beside matching actions</li>
+          <li>macOS Ventura (13) or later is now required</li>
+          <li>macOS app bundles are now ad-hoc signed</li>
+          <li>updated many translations</li>
+        </ul>
+        <p>Fixed</p>
+        <ul>
+          <li>detect Do Not Disturb on macOS 27 and later using active Focus assertions, with Full Disk Access guidance when access is denied</li>
+          <li>open preferences windows now show restored values immediately</li>
+          <li>fix styling when using different Mini and Long break colors</li>
+          <li>fix maximum postpones controls saving incorrect counts in Advanced Preferences</li>
+          <li>fix debug file and folder links when paths contain HTML special characters</li>
+          <li>fix custom break images when the user data path contains URL special characters</li>
+          <li>fix snap startup crash</li>
+          <li>improve Linux desktop integration</li>
+          <li>time-to-break tray icon no longer requests a missing number icon when more than 99 minutes remain</li>
+          <li>fix natural breaks pausing breaks while the user is active on Linux Wayland (e.g. KDE Plasma): the fallback idle time detection is no longer used once system idle time is known to work</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.22.1" date="2026-08-13">
       <description>
         <p>Changed</p>
