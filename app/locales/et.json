@@ -152,6 +152,9 @@
     },
     "abr": {
       "text": "Istu oma tooli servale ja siruta üks jalg otse enda ette, hoides 10-15 sekundit. Korda teise jalaga."
+    },
+    "abz": {
+      "text": "Aseta ekraan veidi silmade tasapinnast allapoole. Kui vaatad veidi allapoole, ei pea sa silmi nii laialt avama, mistõttu need kuivavad vähem."
     }
   },
   "preferences": {
@@ -443,6 +446,10 @@
     "abj": {
       "title": "Kas oled ülekoormatud?",
       "text": "Proovi 5-4-3-2-1 maandamistehnikat: nimeta 5 asja, mida näed; 4 asja, mida saad puudutada; 3 asja, mida kuuled; 2 asja, mida saad nuusutada ja 1 asi, mida saad maitsta."
+    },
+    "abk": {
+      "title": "Kuivad silmad",
+      "text": "Et vältida silmade kuivamist, sulge silmad kolmeks sekundiks, kissita silmi kergelt kolm sekundit ja pilguta seejärel aeglaselt kolm korda. Korda seda kõike 3–5 korda."
     }
   },
   "statusMessages": {
