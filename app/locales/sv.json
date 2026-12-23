@@ -89,7 +89,8 @@
       "silence": "Tystnad",
       "trayIconStyleLabel": "Stil:",
       "trayIconStyleDefault": "Standard",
-      "trayIconStyleTime": "Tid till paus"
+      "trayIconStyleTime": "Tid till paus",
+      "trayIconStyleProgress": "Förlopp till nästa paus"
     },
     "about": {
       "tagline": "Appen för pauspåminnelser",
