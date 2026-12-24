@@ -34,43 +34,40 @@ Visit the [official Stretchly releases](https://github.com/hovancik/stretchly/re
 
 Requires macOS Ventura (13) or later.
 
-It is recommended to install *Stretchly* with [Homebrew tap](https://github.com/hovancik/homebrew-stretchly) by running the following command.
-See [Application Signing](#application-signing) for details.
+We recommend installing *Stretchly* from the [Stretchly Homebrew tap](https://github.com/hovancik/homebrew-stretchly). Use the full cask name because [Homebrew's default `stretchly` cask](https://formulae.brew.sh/cask/stretchly) is disabled.
+
 ```zsh
 brew install --cask hovancik/stretchly/stretchly
 ```
 
-> Note for macOS users: Homebrew recently disabled the `--no-quarantine` flag. As a result, macOS Gatekeeper may block the app on its first launch, showing an "unidentified developer" warning. To bypass this, go to `System Settings > Privacy & Security`, scroll down, and click Open Anyway next to the Stretchly alert. Alternatively, locate the app in Finder, Control-click (or Right-click) its icon, and select Open.
+If macOS blocks the first launch, see [Application Signing](#application-signing).
 
-When upgrading, run the following command.
-Don't forget to Quit Stretchly, first.
+To update, quit Stretchly first, then run the following command.
+
 ```zsh
 brew upgrade --cask hovancik/stretchly/stretchly
 ```
 
-To uninstall:
+To uninstall Stretchly and remove the tap, run both commands.
+
 ```zsh
 brew uninstall --cask hovancik/stretchly/stretchly
 brew untap hovancik/stretchly
 ```
 
-> **Note:** A `stretchly` cask also exists in the default `homebrew/cask` tap. It is deprecated and [scheduled to be disabled on September 1, 2026](https://github.com/Homebrew/homebrew-cask/blob/main/Casks/s/stretchly.rb) because the app is unsigned and fails Homebrew's Gatekeeper check. Until then, the bare name `stretchly` is ambiguous — always use the fully qualified `hovancik/stretchly/stretchly` to get this tap's version.
-
 If you're using [Alfred](https://www.alfredapp.com) or [Raycast](https://www.raycast.com/) on macOS you can use this [Alfred Workflow](https://github.com/KingOfSpades/stretchFred) or [Raycast Extension](https://www.raycast.com/u-ran/stretchly) to interact with Stretchly.
 
 #### Application Signing
 
-*Stretchly* is only ad-hoc signed (due to its costs and me not owning supported Apple device) so you will need to use a workaround for the first run. The workaround
-depends on if you're running an Intel or Apple Silicon chip.
+*Stretchly* is signed ad hoc without an Apple Developer ID certificate. If macOS says it can't verify Stretchly or its developer, continue only if you trust this copy of Stretchly. Go to **System Settings > Privacy & Security** and choose **Open Anyway** for Stretchly.
 
-- **Intel Chips**: [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
-- **Apple Chips**: Open a terminal and run this command:
+If **Open Anyway** is unavailable for that warning, you can remove Stretchly's quarantine flag in Terminal.
 
-```bash
-sudo xattr -r -d com.apple.quarantine /Applications/Stretchly.app
+```zsh
+xattr -dr com.apple.quarantine /Applications/Stretchly.app
 ```
 
-Not sure which chip your computer has? [Here's how to tell](https://support.apple.com/en-us/HT211814).
+For other alerts, see [Apple's guide to macOS security warnings](https://support.apple.com/en-us/102445).
 
 ### Windows
 
